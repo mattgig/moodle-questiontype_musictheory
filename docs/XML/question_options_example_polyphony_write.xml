@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<options
+  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+  xsi:noNamespaceSchemaLocation='question_options_schema.xsd'>
+  <polyphony-write>
+    <clef>treble</clef>
+    <timesig>4/4</timesig>
+    <measures>1</measures>
+    <polyphony>Cn4:q,Dn4:q,En4:q,Fn4:q
+Cn4:h,En4:h</polyphony>
+  </polyphony-write>
+</options>

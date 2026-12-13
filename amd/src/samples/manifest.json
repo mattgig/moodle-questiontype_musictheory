@@ -1,0 +1,1195 @@
+{
+  "sampleRate": 44100,
+  "samples": {
+    "piano": {
+      "file": "piano.mp3",
+      "loop": false,
+      "release": 0.45,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.0
+    },
+    "epiano": {
+      "file": "epiano.mp3",
+      "loop": false,
+      "release": 0.5,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 0.8
+    },
+    "organ": {
+      "file": "organ.mp3",
+      "loop": true,
+      "release": 0.6,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 3.008
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.824
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.616,
+          "loopEnd": 2.242
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.61,
+          "loopEnd": 2.638
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.606,
+          "loopEnd": 3.03
+        }
+      ],
+      "level": 0.9
+    },
+    "clarinet": {
+      "file": "clarinet.mp3",
+      "loop": true,
+      "release": 0.5,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.316
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.728
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.97
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.254
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.606,
+          "loopEnd": 2.958
+        }
+      ],
+      "level": 0.8
+    },
+    "guitar": {
+      "file": "guitar.mp3",
+      "loop": false,
+      "release": 0.45,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.2
+    },
+    "harpsichord": {
+      "file": "harpsichord.mp3",
+      "loop": false,
+      "release": 0.4,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.4
+    },
+    "marimba": {
+      "file": "marimba.mp3",
+      "loop": false,
+      "release": 0.45,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.1
+    },
+    "strings": {
+      "file": "strings.mp3",
+      "loop": true,
+      "release": 0.6,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 1.044,
+          "loopEnd": 2.68
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 1.298,
+          "loopEnd": 2.852
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.804,
+          "loopEnd": 2.98
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.78,
+          "loopEnd": 2.33
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.806,
+          "loopEnd": 2.624
+        }
+      ],
+      "level": 1.3
+    },
+    "violin": {
+      "file": "violin.mp3",
+      "loop": true,
+      "release": 0.55,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.646,
+          "loopEnd": 2.592
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.616,
+          "loopEnd": 2.688
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.616,
+          "loopEnd": 2.816
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.582
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.636,
+          "loopEnd": 2.5
+        }
+      ],
+      "level": 1.0
+    },
+    "flute": {
+      "file": "flute.mp3",
+      "loop": true,
+      "release": 0.55,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.492
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.616,
+          "loopEnd": 2.506
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.63,
+          "loopEnd": 2.586
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.632,
+          "loopEnd": 2.952
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.744
+        }
+      ],
+      "level": 0.8
+    },
+    "cello": {
+      "file": "cello.mp3",
+      "loop": true,
+      "release": 0.55,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.786,
+          "loopEnd": 2.74
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.63,
+          "loopEnd": 2.4
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.61,
+          "loopEnd": 2.784
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.626,
+          "loopEnd": 2.394
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.624,
+          "loopEnd": 2.828
+        }
+      ],
+      "level": 1.0
+    },
+    "trumpet": {
+      "file": "trumpet.mp3",
+      "loop": true,
+      "release": 0.55,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.852
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.606,
+          "loopEnd": 2.66
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.61,
+          "loopEnd": 2.492
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.23
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.33
+        }
+      ],
+      "level": 1.0
+    },
+    "harp": {
+      "file": "harp.mp3",
+      "loop": false,
+      "release": 0.45,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.5
+    },
+    "bells": {
+      "file": "bells.mp3",
+      "loop": false,
+      "release": 0.6,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 7.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 7.0,
+          "duration": 7.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 14.0,
+          "duration": 7.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 21.0,
+          "duration": 7.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 28.0,
+          "duration": 7.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.1
+    },
+    "xylophone": {
+      "file": "xylophone.mp3",
+      "loop": false,
+      "release": 0.4,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 2.0
+    },
+    "steeldrum": {
+      "file": "steeldrum.mp3",
+      "loop": false,
+      "release": 0.45,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.2
+    },
+    "banjo": {
+      "file": "banjo.mp3",
+      "loop": false,
+      "release": 0.4,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.8
+    },
+    "sitar": {
+      "file": "sitar.mp3",
+      "loop": false,
+      "release": 0.5,
+      "attack": 0.004,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": null,
+          "loopEnd": null
+        }
+      ],
+      "level": 1.15
+    },
+    "accordion": {
+      "file": "accordion.mp3",
+      "loop": true,
+      "release": 0.5,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.622
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.624
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.968
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.618,
+          "loopEnd": 2.524
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.622,
+          "loopEnd": 2.898
+        }
+      ],
+      "level": 1.2
+    },
+    "harmonica": {
+      "file": "harmonica.mp3",
+      "loop": true,
+      "release": 0.45,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.612,
+          "loopEnd": 2.688
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.608,
+          "loopEnd": 2.2
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.87
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.606,
+          "loopEnd": 2.654
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.428
+        }
+      ],
+      "level": 1.0
+    },
+    "oboe": {
+      "file": "oboe.mp3",
+      "loop": true,
+      "release": 0.45,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.656,
+          "loopEnd": 2.43
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.636
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.6,
+          "loopEnd": 2.418
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.676,
+          "loopEnd": 2.36
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.838
+        }
+      ],
+      "level": 1.0
+    },
+    "altosax": {
+      "file": "altosax.mp3",
+      "loop": true,
+      "release": 0.45,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.608,
+          "loopEnd": 2.734
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.618,
+          "loopEnd": 2.256
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.632,
+          "loopEnd": 2.522
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.618,
+          "loopEnd": 2.666
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.61,
+          "loopEnd": 2.518
+        }
+      ],
+      "level": 0.8
+    },
+    "trombone": {
+      "file": "trombone.mp3",
+      "loop": true,
+      "release": 0.5,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.316
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.606,
+          "loopEnd": 2.626
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.674,
+          "loopEnd": 2.302
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.61,
+          "loopEnd": 2.9
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.528
+        }
+      ],
+      "level": 0.65
+    },
+    "tuba": {
+      "file": "tuba.mp3",
+      "loop": true,
+      "release": 0.55,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.61,
+          "loopEnd": 2.256
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.662,
+          "loopEnd": 2.95
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.616,
+          "loopEnd": 2.276
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.604,
+          "loopEnd": 2.3
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.606,
+          "loopEnd": 2.846
+        }
+      ],
+      "level": 0.6
+    },
+    "choir": {
+      "file": "choir.mp3",
+      "loop": true,
+      "release": 0.6,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.688,
+          "loopEnd": 2.44
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.918,
+          "loopEnd": 2.972
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.914,
+          "loopEnd": 2.914
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.948,
+          "loopEnd": 2.694
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.64,
+          "loopEnd": 2.732
+        }
+      ],
+      "level": 1.6
+    },
+    "piccolo": {
+      "file": "piccolo.mp3",
+      "loop": true,
+      "release": 0.4,
+      "attack": 0.02,
+      "samples": [
+        {
+          "root": 36,
+          "offset": 0.0,
+          "duration": 4.0,
+          "loopStart": 0.652,
+          "loopEnd": 2.932
+        },
+        {
+          "root": 48,
+          "offset": 4.0,
+          "duration": 4.0,
+          "loopStart": 0.61,
+          "loopEnd": 2.354
+        },
+        {
+          "root": 60,
+          "offset": 8.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.26
+        },
+        {
+          "root": 72,
+          "offset": 12.0,
+          "duration": 4.0,
+          "loopStart": 0.622,
+          "loopEnd": 2.786
+        },
+        {
+          "root": 84,
+          "offset": 16.0,
+          "duration": 4.0,
+          "loopStart": 0.602,
+          "loopEnd": 2.372
+        }
+      ],
+      "level": 0.75
+    }
+  },
+  "percussion": {
+    "file": "percussion.mp3",
+    "level": 1.0,
+    "hits": {
+      "kick": {
+        "offset": 0.0,
+        "duration": 1.5,
+        "level": 1.0
+      },
+      "snare": {
+        "offset": 2.0,
+        "duration": 0.9,
+        "level": 1.5
+      },
+      "clap": {
+        "offset": 4.0,
+        "duration": 1.4,
+        "level": 1.3
+      },
+      "hihat": {
+        "offset": 6.0,
+        "duration": 0.45,
+        "level": 3.0
+      },
+      "tom": {
+        "offset": 8.0,
+        "duration": 1.4,
+        "level": 1.8
+      },
+      "cowbell": {
+        "offset": 10.0,
+        "duration": 1.4,
+        "level": 2.0
+      },
+      "clave": {
+        "offset": 12.0,
+        "duration": 0.5,
+        "level": 1.6
+      },
+      "woodblock": {
+        "offset": 14.0,
+        "duration": 0.5,
+        "level": 1.5
+      }
+    }
+  }
+}

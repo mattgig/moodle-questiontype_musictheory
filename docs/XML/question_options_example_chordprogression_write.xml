@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<options
+  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+  xsi:noNamespaceSchemaLocation='question_options_schema.xsd'>
+  <chordprogression-write>
+    <clef>treble</clef>
+    <timesig>4/4</timesig>
+    <measures>1</measures>
+    <chordprogression>Cn4+En4+Gn4:q,Fn4+An4+Cn5:q,Gn4+Bn4+Dn5:q,Cn4+En4+Gn4:q</chordprogression>
+  </chordprogression-write>
+</options>

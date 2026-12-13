@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<options
+  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+  xsi:noNamespaceSchemaLocation='question_options_schema.xsd'>
+  <score-analysis>
+    <abc>X:1
+T:Analysis example
+M:4/4
+L:1/4
+K:C
+V:1 treble
+C D E F |
+V:2 bass
+C,, G,, C,, G,, |
+</abc>
+    <tasks>{"version":1,"tasks":[{"id":"t1","prompt":"Name the marked notes.","color":"#f5a3b8","targetKind":"note","answerType":"select","choices":["C","D","E","F"],"marks":[{"id":"m1","targets":[{"startChar":46,"endChar":47,"kind":"note","line":"0","measure":"0","voice":"0","pitch":null}],"correct":["C"]}]}]}</tasks>
+  </score-analysis>
+</options>

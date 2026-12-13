@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<options
+  xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+  xsi:noNamespaceSchemaLocation='question_options_schema.xsd'>
+  <score-match>
+    <scorematch>{"mode":"single-score","score":"X:1\nM:4/4\nL:1/4\nK:C\nC D E F|G A B c|","regions":[{"id":"r1","label":"A","type":"measure","fromMeasure":1,"toMeasure":1},{"id":"r2","label":"B","type":"measure","fromMeasure":2,"toMeasure":2}],"options":[],"prompts":[{"id":"p1","label":"Clip 1","audio":{"fromMeasure":1,"toMeasure":1},"correct":["r1"]},{"id":"p2","label":"Clip 2","audio":{"fromMeasure":2,"toMeasure":2},"correct":["r2"]}],"shufflePrompts":true,"shuffleOptions":true}</scorematch>
+  </score-match>
+</options>

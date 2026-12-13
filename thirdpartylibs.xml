@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<libraries>
+    <library>
+        <location>amd/src/musictheoryui.js</location>
+        <name>Music Theory GUI</name>
+        <version>1.1.1</version>
+        <license>MIT</license>
+        <licenseversion></licenseversion>
+    </library>
+    <library>
+        <location>amd/src/keyboardui.js</location>
+        <name>Keyboard Input</name>
+        <version>1.1</version>
+        <license>MIT</license>
+        <licenseversion></licenseversion>
+    </library>
+    <library>
+        <location>lib/MusicTheory/</location>
+        <name>Music Theory PHP library</name>
+        <version>1.0.1</version>
+        <license>MIT</license>
+        <licenseversion></licenseversion>
+    </library>
+    <library>
+        <location>amd/src/abcjs.js</location>
+        <name>abcjs</name>
+        <version>6.7.2</version>
+        <license>MIT</license>
+        <licenseversion></licenseversion>
+    </library>
+    <library>
+        <location>amd/src/samples/</location>
+        <name>MuseScore General SoundFont samples</name>
+        <version>0.2.1</version>
+        <license>MIT</license>
+        <licenseversion></licenseversion>
+        <repository>https://musescore.org/</repository>
+        <copyrights>
+            <copyright>2018-2021 S. Christian Collins and contributors</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/NotoMusic-Regular.woff2</location>
+        <name>Noto Music</name>
+        <version>2.004</version>
+        <license>SIL OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/notofonts/music</repository>
+        <copyrights>
+            <copyright>2022 The Noto Project Authors</copyright>
+        </copyrights>
+    </library>
+</libraries>

@@ -1,0 +1,1814 @@
+/**
+ * Student interface for the music theory dictation editors.
+ *
+ * The layout groups controls into mode, composition, score, editing and
+ * playback. Most colours come from Bootstrap theme variables so the card fits
+ * the active Moodle theme; the score itself stays white because the notation
+ * is drawn in black.
+ */
+
+@font-face {
+    font-family: 'MusicTheoryNotation';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url([[font:qtype_musictheory|NotoMusic-Regular.woff2]]) format('woff2');
+    unicode-range: U+25CC, U+2669-266F, U+1D000-1D0F5, U+1D100-1D245;
+}
+
+.musictheory-student-card {
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .8rem;
+    box-shadow: 0 .25rem .9rem rgba(0, 0, 0, .06);
+    margin-bottom: 1rem;
+    padding: 1.1rem 1.25rem 1rem;
+}
+
+.musictheory-card-header {
+    margin-bottom: .55rem;
+}
+
+.musictheory-card-header .qtext {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 0;
+}
+
+.musictheory-card-header .qtext p {
+    margin-bottom: 0;
+}
+
+.musictheory-card-toprow {
+    align-items: center;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+    padding-bottom: .8rem;
+}
+
+.musictheory-card-prompt {
+    align-items: center;
+    display: flex;
+    min-height: 2.5rem;
+}
+
+.musictheory-mode-bar {
+    align-items: center;
+    display: flex;
+    gap: .55rem;
+    margin-left: auto;
+}
+
+.musictheory-mode-label {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.musictheory-mode-toggle {
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    display: inline-flex;
+    overflow: hidden;
+}
+
+.musictheory-mode-toggle .musictheory-mode-btn {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--bs-body-color, #212529);
+    font-size: .875rem;
+    font-weight: 500;
+    padding: .3rem .85rem;
+}
+
+.musictheory-mode-toggle .musictheory-mode-btn + .musictheory-mode-btn {
+    border-left: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+.musictheory-mode-toggle .musictheory-mode-btn:hover {
+    background: var(--bs-secondary-bg, #e9ecef);
+}
+
+.musictheory-mode-toggle .musictheory-mode-btn.active,
+.musictheory-mode-toggle .musictheory-mode-btn[aria-pressed="true"] {
+    background: var(--bs-primary, #0d6efd);
+    color: #fff;
+}
+
+.musictheory-playprompt {
+    --bs-btn-padding-y: .45rem;
+    --bs-btn-padding-x: 1rem;
+    border-radius: .55rem;
+    box-shadow: 0 .15rem .5rem rgba(13, 110, 253, .28);
+    font-weight: 600;
+}
+
+.musictheory-playprompt,
+.musictheory-playmyanswer,
+.musictheory-playmyanswer-inline,
+.musictheory-playcorrectanswer,
+.musictheory-score-play,
+.musictheory-score-stop,
+.musictheory-scorematch-play,
+.musictheory-scorematch-stop,
+.musictheory-playbutton,
+.musictheory-stopbutton {
+    align-items: center;
+    display: inline-flex;
+    gap: .45rem;
+}
+
+.musictheory-play-icon,
+.musictheory-stop-icon {
+    background-color: currentColor;
+    display: inline-block;
+    flex: 0 0 auto;
+    height: .85em;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    width: .85em;
+}
+
+.musictheory-play-icon {
+    -webkit-mask-image: url([[pix:core|t/play]]);
+    mask-image: url([[pix:core|t/play]]);
+}
+
+.musictheory-stop-icon {
+    -webkit-mask-image: url([[pix:core|t/stop]]);
+    mask-image: url([[pix:core|t/stop]]);
+}
+
+.musictheory-play-label {
+    display: inline;
+}
+
+.musictheory-composition {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-bottom: .6rem;
+}
+
+.musictheory-toolbar-group {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    padding: 0;
+}
+
+.musictheory-toolbar-title {
+    color: var(--bs-body-color, #212529);
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0;
+    text-transform: none;
+}
+
+.musictheory-toolbar-buttons {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem;
+}
+
+.musictheory-toolbar-inline {
+    align-items: center;
+    flex-direction: row;
+    gap: .5rem;
+}
+
+.musictheory-toolbar-inline .musictheory-toolbar-title {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.musictheory-icon-btn {
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: .45rem;
+    color: var(--bs-body-color, #212529);
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0;
+    justify-content: center;
+    min-height: 2.6rem;
+    min-width: 2.6rem;
+    padding: .25rem;
+    text-align: center;
+}
+
+.musictheory-icon-btn:hover {
+    background: var(--bs-tertiary-bg, #f1f3f5);
+}
+
+.musictheory-icon-btn .musictheory-noteicon {
+    flex: 0 0 auto;
+}
+
+.musictheory-icon-label {
+    display: none;
+}
+
+.musictheory-accidental-glyph {
+    font-family: "MusicTheoryNotation", "Bravura", "Noto Music", "Segoe UI Symbol", "Apple Symbols", serif;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.musictheory-icon-btn.active,
+.musictheory-icon-btn[aria-pressed="true"] {
+    background: var(--bs-secondary-bg, #e2e3e5);
+    border-color: var(--bs-border-color, #ced4da);
+    color: var(--bs-body-color, #212529);
+    font-weight: 600;
+}
+
+.musictheory-input-row,
+.musictheory-composition-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.musictheory-input-row label {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    margin: 0;
+}
+
+.musictheory-input-row select.form-control-sm {
+    font-size: .85rem;
+    padding: .15rem 1.4rem .15rem .5rem;
+}
+
+.musictheory-composition-tools {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .9rem;
+}
+
+.musictheory-composition-tools .musictheory-composition-actions {
+    margin-left: auto;
+}
+
+.musictheory-score-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: .5rem;
+    padding: 0;
+}
+
+.musictheory-score-header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    justify-content: space-between;
+    margin-bottom: .35rem;
+}
+
+.musictheory-score-title {
+    color: var(--bs-body-color, #212529);
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.musictheory-score-header-right {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.musictheory-beat-counter {
+    color: #6c757d;
+    font-size: .85rem;
+    white-space: nowrap;
+}
+
+.musictheory-score-zoom {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    font-size: .8rem;
+}
+
+.musictheory-score-zoom .form-range {
+    width: 5.5rem;
+}
+
+.musictheory-score-body {
+    background: #fff;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .6rem;
+    min-height: 6.5rem;
+    overflow-x: auto;
+    padding: .3rem .4rem;
+}
+
+.musictheory-canvas-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.musictheory-score-footer {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+    justify-content: space-between;
+    margin: .4rem 0 .55rem;
+}
+
+.musictheory-score-meta {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    margin-left: auto;
+}
+
+.musictheory-editing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 0;
+}
+
+.musictheory-editing-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+.musictheory-editing .btn,
+.musictheory-editing-actions .btn {
+    font-size: .85rem;
+    padding: .2rem .55rem;
+}
+
+.musictheory-selection-bar {
+    align-items: center;
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .55rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .45rem;
+    margin: .3rem 0 .5rem;
+    padding: .4rem .55rem;
+}
+
+.musictheory-selection-bar.is-empty {
+    display: none;
+}
+
+.musictheory-selection-label {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    font-weight: 600;
+    margin-right: .2rem;
+}
+
+.musictheory-selection-bar .btn {
+    font-size: .8rem;
+    padding: .2rem .5rem;
+}
+
+.musictheory-melodyeditor-canvas:focus,
+.musictheory-rhythmeditor-canvas:focus,
+.musictheory-chordprogressioneditor-canvas:focus,
+.musictheory-polyphonyeditor-canvas:focus {
+    outline: 2px solid var(--bs-primary, #0d6efd);
+    outline-offset: 2px;
+}
+
+.musictheory-playback {
+    align-items: center;
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+    margin-top: .35rem;
+    padding-top: .7rem;
+}
+
+.musictheory-section-title {
+    font-size: .95rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.musictheory-playback-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+    margin-left: auto;
+}
+
+.musictheory-playback-group {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.musictheory-playback-label {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    margin-bottom: 0;
+}
+
+.musictheory-tempo-slider {
+    width: 6.5rem;
+}
+
+.musictheory-tempo-value {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .8rem;
+    min-width: 3.2rem;
+}
+
+.musictheory-playmyanswer-inline {
+    border-radius: .55rem;
+    box-shadow: 0 .15rem .5rem rgba(13, 110, 253, .28);
+    font-weight: 600;
+}
+
+.musictheory-playback-controls {
+    align-items: center;
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 0;
+    width: 100%;
+}
+
+.musictheory-playback-controls .musictheory-instrument-selector,
+.musictheory-playback-controls .musictheory-metronome-toggle {
+    align-items: center;
+    display: inline-flex;
+    font-size: .85rem;
+    gap: .35rem;
+    margin: 0;
+}
+
+.musictheory-playback-controls .musictheory-playmyanswer {
+    margin-left: auto;
+}
+
+.musictheory-audio-prompt {
+    margin: 0;
+}
+
+.musictheory-playprompt {
+    margin: 0;
+}
+
+.musictheory-abc-panel {
+    margin-top: .5rem;
+}
+
+.musictheory-voice-header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.musictheory-voice-header label {
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.musictheory-voice-header .form-control {
+    width: auto;
+}
+
+.musictheory-polyphonyeditor[data-musictheory-active-editable="1"] .musictheory-voice-header {
+    background: var(--musictheory-voice-current-bg, transparent);
+    border-left: .35rem solid var(--musictheory-voice-current, var(--bs-primary, #0d6efd));
+    border-radius: .55rem;
+    padding: .45rem .6rem;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.musictheory-polyphonyeditor[data-musictheory-active-editable="1"] .musictheory-voice-header .form-control {
+    border-color: var(--musictheory-voice-current, var(--bs-border-color, #ced4da));
+    font-weight: 600;
+}
+
+.musictheory-voice-current {
+    align-items: center;
+    background: var(--musictheory-voice-current-bg, transparent);
+    border: 1px solid var(--musictheory-voice-current, var(--bs-primary, #0d6efd));
+    border-radius: 999px;
+    color: var(--musictheory-voice-current, var(--bs-primary, #0d6efd));
+    display: inline-flex;
+    font-size: .8rem;
+    font-weight: 700;
+    gap: .4rem;
+    padding: .15rem .55rem;
+}
+
+.musictheory-voice-active {
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    padding: 0;
+}
+
+.musictheory-voice-current[hidden] {
+    display: none;
+}
+
+.musictheory-polyphonyeditor-swatch {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 0 0 2px currentColor;
+}
+
+.musictheory-polyphonyeditor[data-musictheory-active-editable="1"] .musictheory-canvas-wrap {
+    border-left: .25rem solid var(--musictheory-voice-current, transparent);
+    border-radius: .35rem;
+    transition: border-color .15s ease;
+}
+
+.musictheory-voice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-left: auto;
+}
+
+.musictheory-chordprogressioneditor-hint {
+    font-size: .8rem;
+    margin-top: .35rem;
+}
+
+.musictheory-editor-compact {
+    box-shadow: none;
+    padding: .75rem;
+}
+
+.musictheory-editor-compact .musictheory-score-body {
+    min-height: 5.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .musictheory-student-card {
+        padding: .85rem;
+    }
+
+    .musictheory-card-header .qtext {
+        font-size: 1.1rem;
+    }
+
+    .musictheory-card-toprow {
+        align-items: flex-start;
+    }
+
+    .musictheory-card-prompt {
+        width: 100%;
+    }
+
+    .musictheory-card-prompt .musictheory-audio-prompt,
+    .musictheory-card-prompt .musictheory-playprompt {
+        width: 100%;
+    }
+
+    .musictheory-mode-bar {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .musictheory-mode-toggle {
+        flex: 1 1 auto;
+    }
+
+    .musictheory-mode-toggle .musictheory-mode-btn {
+        flex: 1 1 50%;
+    }
+
+    .musictheory-icon-btn {
+        min-width: 2.4rem;
+    }
+
+    .musictheory-score-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .musictheory-score-zoom .form-range {
+        width: 4.5rem;
+    }
+
+    .musictheory-playback-row {
+        margin-left: 0;
+    }
+
+    .musictheory-playmyanswer-inline,
+    .musictheory-playback-controls .musictheory-playmyanswer {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* Score analysis: full ABC score, teacher marking and student answer overlay. */
+.musictheory-score-render {
+    position: relative;
+}
+
+.musictheory-score-scroll {
+    overflow-x: auto;
+    overflow-y: visible;
+}
+
+.musictheory-score-content {
+    position: relative;
+    min-width: min-content;
+}
+
+.musictheory-score-paper svg {
+    display: block;
+    height: auto;
+    max-width: 100%;
+}
+
+.musictheory-score-overlay {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+.musictheory-scoreanalysis-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: .75rem;
+}
+
+.musictheory-scoreanalysis-task-chip {
+    align-items: center;
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: .8rem;
+    gap: .35rem;
+    padding: .15rem .55rem;
+}
+
+.musictheory-scoreanalysis-swatch {
+    border-radius: 50%;
+    display: inline-block;
+    height: .75rem;
+    width: .75rem;
+}
+
+.musictheory-scoreanalysis-control {
+    align-items: center;
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-left: .35rem solid var(--bs-primary, #0d6efd);
+    border-radius: .4rem;
+    box-shadow: 0 .15rem .4rem rgba(0, 0, 0, .12);
+    display: flex;
+    font-size: .78rem;
+    gap: .3rem;
+    max-width: 16rem;
+    padding: .2rem .3rem;
+    pointer-events: auto;
+    position: absolute;
+    z-index: 2;
+}
+
+.musictheory-scoreanalysis-control-label {
+    border-radius: .25rem;
+    color: #000;
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: .2rem .3rem;
+    white-space: nowrap;
+}
+
+.musictheory-scoreanalysis-control .form-control,
+.musictheory-scoreanalysis-control .form-select {
+    font-size: .78rem;
+    min-width: 0;
+    padding: .15rem .35rem;
+    width: auto;
+}
+
+.musictheory-scoreanalysis-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    margin-top: .75rem;
+}
+
+.musictheory-scoreanalysis-fallback .musictheory-scoreanalysis-control {
+    max-width: none;
+    position: static;
+}
+
+.musictheory-scoreanalysis-correct {
+    border-left-color: var(--bs-success, #198754);
+}
+
+.musictheory-scoreanalysis-incorrect {
+    border-left-color: var(--bs-danger, #dc3545);
+}
+
+.musictheory-scoreanalysis-correctanswer {
+    color: var(--bs-success, #198754);
+    font-size: .72rem;
+    white-space: nowrap;
+}
+
+.musictheory-scoreanalysis-incorrect .musictheory-scoreanalysis-correctanswer {
+    color: var(--bs-danger, #dc3545);
+}
+
+.musictheory-scoreeditor-card {
+    margin-top: .5rem;
+}
+
+.musictheory-scoreeditor-instructions {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    margin-bottom: .5rem;
+}
+
+.musictheory-scoreeditor-toolbar {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.musictheory-scoreeditor-group {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+}
+
+.musictheory-scoreeditor-group-title {
+    font-size: .75rem;
+    font-weight: 700;
+    margin-right: .2rem;
+}
+
+.musictheory-scoreeditor-taskselect {
+    max-width: 14rem;
+}
+
+.musictheory-scoreeditor-score {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    margin-bottom: .75rem;
+    min-height: 6rem;
+    padding: .35rem;
+}
+
+.musictheory-scoreeditor-status {
+    color: var(--bs-warning-text-emphasis, #664d03);
+    font-size: .82rem;
+    min-height: 1.2rem;
+}
+
+.musictheory-scoreeditor-panel {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+.musictheory-scoreeditor-task {
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border-left: .35rem solid var(--bs-primary, #0d6efd);
+    border-radius: .5rem;
+    padding: .65rem;
+}
+
+.musictheory-scoreeditor-task-header {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-bottom: .5rem;
+}
+
+.musictheory-scoreeditor-field {
+    display: flex;
+    flex-direction: column;
+    font-size: .78rem;
+    gap: .15rem;
+}
+
+.musictheory-scoreeditor-label {
+    font-weight: 600;
+}
+
+.musictheory-scoreeditor-colour {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .3rem;
+    height: 2rem;
+    padding: .1rem;
+    width: 3rem;
+}
+
+.musictheory-scoreeditor-choices {
+    margin-bottom: .5rem;
+    max-width: 30rem;
+    width: 100%;
+}
+
+.musictheory-scoreeditor-marks-title {
+    font-size: .8rem;
+    font-weight: 700;
+    margin: .35rem 0;
+}
+
+.musictheory-scoreeditor-mark {
+    align-items: center;
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: .3rem;
+    padding: .25rem .35rem;
+}
+
+.musictheory-scoreeditor-mark-label {
+    border: 2px solid var(--bs-primary, #0d6efd);
+    border-radius: .25rem;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: .1rem .25rem;
+}
+
+.musictheory-scoreeditor-mark-target {
+    color: var(--bs-secondary-color, #6c757d);
+    flex: 1 1 10rem;
+    font-size: .75rem;
+}
+
+.musictheory-scoreeditor-mark .form-control,
+.musictheory-scoreeditor-mark .form-select {
+    font-size: .78rem;
+    max-width: 13rem;
+}
+
+.musictheory-scoreeditor-empty {
+    margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+    .musictheory-scoreanalysis-control {
+        max-width: 12rem;
+    }
+
+    .musictheory-scoreanalysis-control .form-control,
+    .musictheory-scoreanalysis-control .form-select {
+        min-width: 0;
+    }
+
+    .musictheory-scoreeditor-task-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+/* Score matching: teacher editor and student matching UI. */
+.musictheory-scorematch-controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.musictheory-scorematch-control {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: .82rem;
+    gap: .35rem;
+}
+
+.musictheory-scorematch-control .form-range {
+    width: 8rem;
+}
+
+.musictheory-scorematch-scorearea {
+    margin-bottom: .75rem;
+}
+
+.musictheory-scorematch-zone {
+    background: rgba(13, 110, 253, .08);
+    border: 2px dashed rgba(13, 110, 253, .65);
+    border-radius: .4rem;
+    color: #0d6efd;
+    cursor: pointer;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .15rem .3rem;
+    pointer-events: auto;
+    position: absolute;
+    z-index: 3;
+}
+
+.musictheory-scorematch-zone:hover,
+.musictheory-scorematch-zone.musictheory-scorematch-dragover {
+    background: rgba(13, 110, 253, .22);
+}
+
+.musictheory-scorematch-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+
+.musictheory-scorematch-chip {
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    cursor: grab;
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    min-width: 9rem;
+    padding: .45rem .55rem;
+}
+
+.musictheory-scorematch-chip-selected {
+    border-color: var(--bs-primary, #0d6efd);
+    box-shadow: 0 0 0 .15rem rgba(13, 110, 253, .2);
+}
+
+.musictheory-scorematch-chip-assigned {
+    background: var(--bs-body-bg, #fff);
+    border-color: var(--clip-color, var(--bs-primary, #0d6efd));
+    border-left: .35rem solid var(--clip-color, var(--bs-primary, #0d6efd));
+}
+
+.musictheory-scorematch-chip-dragging {
+    opacity: .55;
+}
+
+.musictheory-scorematch-chip-title {
+    font-weight: 700;
+}
+
+.musictheory-scorematch-chip-target {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .78rem;
+}
+
+.musictheory-scorematch-chip-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+.musictheory-scorematch-replay {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .7rem;
+}
+
+.musictheory-scorematch-chip-feedback {
+    font-size: .74rem;
+}
+
+.musictheory-scorematch-correct {
+    border-color: var(--bs-success, #198754);
+}
+
+.musictheory-scorematch-incorrect {
+    border-color: var(--bs-danger, #dc3545);
+}
+
+.musictheory-scorematch-option {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .6rem;
+    margin-bottom: .75rem;
+    padding: .5rem;
+}
+
+.musictheory-scorematch-option-label {
+    font-size: .9rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+}
+
+.musictheory-scorematch-option-score {
+    margin-bottom: .35rem;
+}
+
+.musictheory-scorematch-option-target {
+    background: rgba(13, 110, 253, .06);
+    border: 2px dashed rgba(13, 110, 253, .55);
+    border-radius: .4rem;
+    color: #0d6efd;
+    cursor: pointer;
+    display: block;
+    font-size: .78rem;
+    padding: .25rem .4rem;
+    text-align: left;
+    width: 100%;
+}
+
+.musictheory-scorematch-fallback {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-bottom: .5rem;
+}
+
+.musictheory-scorematch-feedback {
+    color: var(--bs-danger, #dc3545);
+    font-size: .85rem;
+    min-height: 1rem;
+}
+
+.musictheory-scorematcheditor-card {
+    margin-top: .5rem;
+}
+
+.musictheory-scorematcheditor-instructions {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    margin-bottom: .5rem;
+}
+
+.musictheory-scorematcheditor-toolbar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .5rem;
+}
+
+.musictheory-scorematcheditor-status {
+    color: var(--bs-warning-text-emphasis, #664d03);
+    font-size: .82rem;
+    min-height: 1.2rem;
+}
+
+.musictheory-scorematcheditor-score {
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    margin-bottom: .75rem;
+    min-height: 6rem;
+    padding: .35rem;
+}
+
+.musictheory-scorematcheditor-panel {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin-bottom: .75rem;
+}
+
+.musictheory-scorematcheditor-section-title {
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.musictheory-scorematcheditor-row {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.musictheory-scorematcheditor-field {
+    display: flex;
+    flex-direction: column;
+    font-size: .78rem;
+    gap: .15rem;
+}
+
+.musictheory-scorematcheditor-label {
+    font-weight: 600;
+}
+
+.musictheory-scorematcheditor-row .form-control,
+.musictheory-scorematcheditor-row .form-select {
+    font-size: .78rem;
+    max-width: 12rem;
+}
+
+.musictheory-scorematcheditor-description {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .78rem;
+    padding-bottom: .3rem;
+}
+
+.musictheory-scorematcheditor-option,
+.musictheory-scorematcheditor-prompt {
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    padding: .5rem;
+}
+
+.musictheory-scorematcheditor-option-preview {
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+    margin-top: .35rem;
+    padding-top: .35rem;
+}
+
+.musictheory-scorematcheditor-targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+.musictheory-scorematcheditor-shuffle {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-left: auto;
+}
+
+.musictheory-scorematch-region-marker {
+    background: rgba(255, 193, 7, .18);
+    border: 2px dashed rgba(255, 193, 7, .9);
+    border-radius: .35rem;
+    color: #7a5b00;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .1rem .25rem;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+}
+
+@media (max-width: 767.98px) {
+    .musictheory-scorematch-chip {
+        flex: 1 1 100%;
+    }
+
+    .musictheory-scorematcheditor-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .musictheory-scorematcheditor-row .form-control,
+    .musictheory-scorematcheditor-row .form-select {
+        max-width: none;
+    }
+}
+
+.musictheory-scorematch-option.musictheory-scorematch-dragover {
+    background: rgba(13, 110, 253, .12);
+    border-color: #0d6efd;
+}
+
+.musictheory-scorematch-droparea {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: .6rem;
+}
+
+.musictheory-scorematch-droparea-title {
+    flex: 1 1 100%;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.musictheory-scorematch-dropfield {
+    background: rgba(13, 110, 253, .06);
+    border: 2px dashed rgba(13, 110, 253, .55);
+    border-radius: .4rem;
+    color: #0d6efd;
+    cursor: pointer;
+    font-size: .78rem;
+    min-height: 2.2rem;
+    min-width: 9rem;
+    padding: .3rem .5rem;
+    pointer-events: auto;
+    position: absolute;
+    text-align: left;
+    z-index: 3;
+}
+
+.musictheory-scorematch-dropfield:hover,
+.musictheory-scorematch-dropfield.musictheory-scorematch-dragover {
+    background: rgba(13, 110, 253, .18);
+}
+
+.musictheory-scorematch-option-target.musictheory-scorematch-dropfield {
+    display: inline-block;
+    width: auto;
+}
+
+.musictheory-scorematch-dropfield-fallback {
+    margin: .25rem 0;
+    position: static;
+}
+
+.musictheory-scorematch-region {
+    background: transparent;
+    border: 0;
+    color: var(--region-color, #0d6efd);
+    cursor: pointer;
+    height: 34px;
+    padding: 0;
+    pointer-events: auto;
+    position: absolute;
+    text-align: left;
+    z-index: 4;
+}
+
+.musictheory-scorematch-region-label {
+    align-items: center;
+    background: var(--region-color, #0d6efd);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    font-size: .7rem;
+    font-weight: 700;
+    height: 1.45rem;
+    justify-content: center;
+    margin-right: .25rem;
+    min-width: 1.45rem;
+    vertical-align: middle;
+}
+
+.musictheory-scorematch-region-assigned {
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--region-color, #0d6efd);
+    border-radius: 999px;
+    color: var(--region-color, #0d6efd);
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 600;
+    padding: .05rem .4rem;
+    vertical-align: middle;
+}
+
+.musictheory-scorematch-region-assigned:empty {
+    display: none;
+}
+
+.musictheory-scorematch-region-bracket {
+    border-left: 2px solid var(--region-color, #0d6efd);
+    border-radius: 3px 3px 0 0;
+    border-right: 2px solid var(--region-color, #0d6efd);
+    border-top: 2px solid var(--region-color, #0d6efd);
+    bottom: 0;
+    height: 8px;
+    left: 0;
+    position: absolute;
+    right: 0;
+}
+
+.musictheory-scorematch-region:hover .musictheory-scorematch-region-bracket,
+.musictheory-scorematch-region.musictheory-scorematch-dragover .musictheory-scorematch-region-bracket,
+.musictheory-scorematch-region.musictheory-scorematch-region-hover .musictheory-scorematch-region-bracket {
+    background: rgba(13, 110, 253, .12);
+    border-color: #0d6efd;
+}
+
+.musictheory-scorematch-region.musictheory-scorematch-region-assigned .musictheory-scorematch-region-bracket {
+    border-width: 3px;
+}
+
+.musictheory-scorematch-progress {
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    margin-left: auto;
+    padding: .25rem .65rem;
+}
+
+.musictheory-scorematch-chip-selected .musictheory-scorematch-chip-target {
+    color: var(--bs-primary, #0d6efd);
+    font-weight: 600;
+}
+
+.musictheory-scorematch-chip-assigned .musictheory-scorematch-chip-title,
+.musictheory-scorematch-chip-assigned .musictheory-scorematch-chip-target {
+    color: var(--clip-color, var(--bs-primary, #0d6efd));
+    font-weight: 600;
+}
+
+.musictheory-scorematcheditor-region {
+    height: 32px;
+    pointer-events: none;
+    position: absolute;
+    z-index: 3;
+}
+
+.musictheory-scorematcheditor-region-label {
+    align-items: center;
+    background: var(--region-color, #0d6efd);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    font-size: .7rem;
+    font-weight: 700;
+    height: 1.4rem;
+    justify-content: center;
+    min-width: 1.4rem;
+    vertical-align: middle;
+}
+
+.musictheory-scorematcheditor-region-bracket {
+    border-left: 2px solid var(--region-color, #0d6efd);
+    border-radius: 3px 3px 0 0;
+    border-right: 2px solid var(--region-color, #0d6efd);
+    border-top: 2px solid var(--region-color, #0d6efd);
+    bottom: 0;
+    height: 8px;
+    left: 0;
+    position: absolute;
+    right: 0;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext p,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext p {
+    margin-bottom: .5rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext h1,
+.musictheory-scorematch-card .musictheory-card-header .qtext h2,
+.musictheory-scorematch-card .musictheory-card-header .qtext h3,
+.musictheory-scorematch-card .musictheory-card-header .qtext h4,
+.musictheory-scorematch-card .musictheory-card-header .qtext h5,
+.musictheory-scorematch-card .musictheory-card-header .qtext h6,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h1,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h2,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h3,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h4,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h5,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    margin: .75rem 0 .5rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext h1,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h1 {
+    font-size: 1.6rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext h2,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h2 {
+    font-size: 1.45rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext h3,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h3 {
+    font-size: 1.3rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext h4,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h4 {
+    font-size: 1.2rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext h5,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h5 {
+    font-size: 1.08rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext h6,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext h6 {
+    font-size: .95rem;
+}
+
+.musictheory-scorematch-card .musictheory-card-header .qtext > :last-child,
+.musictheory-scoreanalysis-card .musictheory-card-header .qtext > :last-child {
+    margin-bottom: 0;
+}
+
+.musictheory-scorematcheditor-pending-target {
+    filter: drop-shadow(0 0 3px #0d6efd) drop-shadow(0 0 1px #0d6efd);
+}
+
+.musictheory-checkbox-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-bottom: .35rem;
+}
+
+.musictheory-checkbox-summary {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .8rem;
+    margin-top: .25rem;
+}
+
+.musictheory-form-preview {
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .6rem;
+    margin-top: .5rem;
+    padding: .85rem;
+}
+
+.musictheory-form-preview-question {
+    font-weight: 600;
+    margin-bottom: .5rem;
+}
+
+.musictheory-form-preview .ablock {
+    background: #fff;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .4rem;
+    overflow-x: auto;
+    padding: .35rem;
+}
+
+.musictheory-form-preview-summary {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    margin: .55rem 0 .4rem;
+}
+
+.musictheory-form-preview-answer {
+    background: var(--bs-primary-bg-subtle, #cfe2ff);
+    border-radius: .35rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+    padding: .4rem .6rem;
+}
+
+.musictheory-form-preview-answer-text {
+    margin-bottom: .35rem;
+}
+
+.musictheory-form-preview-answer-notation {
+    background: #fff;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .35rem;
+    overflow-x: auto;
+    padding: .35rem;
+}
+
+.musictheory-form-preview-answer-notation p:empty {
+    display: none;
+}
+
+.musictheory-form-preview-answer-notation canvas {
+    max-width: 100%;
+}
+
+/* Legacy identification questions: responsive prompt + answer fields. */
+.musictheory-answer-card {
+    display: grid;
+    gap: 1rem;
+    margin: .75rem 0 1rem;
+    min-width: 0;
+}
+
+.musictheory-answer-prompt {
+    background: #fff;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .85rem;
+    box-shadow: 0 .125rem .5rem rgba(0, 0, 0, .05);
+    min-width: 0;
+    overflow-x: auto;
+    padding: 1rem;
+}
+
+.musictheory-answer-prompt .ablock {
+    margin-bottom: 0;
+}
+
+.musictheory-answer-prompt .musictheory-audio-prompt {
+    margin-bottom: .5rem;
+}
+
+.musictheory-answer-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.musictheory-answer-caption {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .9rem;
+}
+
+.musictheory-answer-field {
+    display: grid;
+    gap: .35rem;
+    min-width: 0;
+}
+
+.musictheory-answer-label {
+    color: var(--bs-body-color, #212529);
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.musictheory-answer-control {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-width: 0;
+}
+
+.musictheory-answer-control select {
+    flex: 1 1 8rem;
+    min-height: 2.75rem;
+    min-width: 0;
+    padding: .5rem .75rem;
+    width: 100%;
+}
+
+.musictheory-answer-control select:not(.correct):not(.partiallycorrect):not(.incorrect) {
+    background-color: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+    color: var(--bs-body-color, #212529);
+}
+
+.musictheory-answer-control select:focus {
+    border-color: var(--bs-primary, #0d6efd);
+    box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .18);
+    outline: 0;
+}
+
+.musictheory-answer-control select:disabled:not(.correct):not(.partiallycorrect):not(.incorrect) {
+    background-color: var(--bs-secondary-bg, #e9ecef);
+    opacity: 1;
+}
+
+@media (min-width: 768px) {
+    .musictheory-answer-card-with-fields {
+        align-items: center;
+        gap: 1.5rem;
+        grid-template-columns: minmax(0, 1.1fr) minmax(16rem, .9fr);
+    }
+
+    .musictheory-answer-field {
+        align-items: center;
+        grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr);
+        gap: .75rem;
+    }
+
+}
+
+/* Accessible piano pitch picker. */
+.musictheory-pitchpicker {
+    margin-top: .5rem;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.musictheory-inputmode-toggle {
+    display: flex;
+    gap: .35rem;
+    margin-bottom: .5rem;
+}
+
+.musictheory-pitchpicker-controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-bottom: .45rem;
+}
+
+.musictheory-pitchpicker-status {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    min-height: 1.4rem;
+    margin-bottom: .35rem;
+}
+
+.musictheory-pitchpicker-keyboard {
+    display: flex;
+    gap: .35rem;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    padding-bottom: .35rem;
+    touch-action: pan-x;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+}
+
+.musictheory-pitchpicker-octave {
+    display: flex;
+    flex: 0 0 17.5rem;
+    height: 9rem;
+    max-width: 100%;
+    min-width: 0;
+    position: relative;
+    user-select: none;
+}
+
+.musictheory-pitchpicker-keyboard[data-octaves="1"] .musictheory-pitchpicker-octave {
+    flex: 0 0 100%;
+}
+
+.musictheory-pitchpicker-keyboard[data-octaves="2"] .musictheory-pitchpicker-octave {
+    flex: 0 0 calc(50% - .175rem);
+}
+
+.musictheory-pitchpicker-keyboard[data-octaves="3"] .musictheory-pitchpicker-octave {
+    flex: 0 0 calc(33.333% - .233rem);
+}
+
+.musictheory-pitchpicker-keyboard[data-octaves="4"] .musictheory-pitchpicker-octave {
+    flex: 0 0 17.5rem;
+}
+
+.musictheory-pitchpicker-key {
+    border: 1px solid #343a40;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    touch-action: none;
+}
+
+.musictheory-pitchpicker-key.is-white {
+    background: #fff;
+    border-radius: 0 0 .35rem .35rem;
+    color: #343a40;
+    flex: 1 1 0;
+    height: 9rem;
+    z-index: 1;
+}
+
+.musictheory-pitchpicker-key.is-black {
+    background: #212529;
+    border-radius: 0 0 .3rem .3rem;
+    color: #fff;
+    height: 5.6rem;
+    pointer-events: auto;
+    position: absolute;
+    top: 0;
+    width: 2rem;
+    z-index: 4;
+}
+
+.musictheory-pitchpicker-key.is-selected.is-white {
+    background: var(--bs-primary, #0d6efd);
+    color: #fff;
+}
+
+.musictheory-pitchpicker-key.is-selected.is-black {
+    background: var(--bs-primary, #0d6efd);
+}
+
+.musictheory-pitchpicker-key.is-given {
+    background: #ffe08a;
+    color: #212529;
+}
+
+.musictheory-pitchpicker-key:focus-visible {
+    outline: 3px solid var(--bs-warning, #ffc107);
+    outline-offset: -3px;
+    z-index: 5;
+}
+
+.musictheory-pitchpicker-key:disabled:not(.is-given) {
+    cursor: not-allowed;
+    opacity: .35;
+}
+
+.musictheory-pitchpicker-key.is-black:disabled:not(.is-given) {
+    background: #adb5bd;
+    color: #495057;
+    opacity: 1;
+}
+
+.musictheory-pitchpicker-note {
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .35rem;
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .8rem;
+    margin-bottom: .4rem;
+    padding: .3rem .5rem;
+}
+
+.musictheory-pitchpicker-key-label {
+    bottom: .3rem;
+    font-size: .62rem;
+    left: 0;
+    line-height: 1;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.musictheory-pitchpicker-key.is-black .musictheory-pitchpicker-key-label {
+    bottom: .2rem;
+    font-size: .55rem;
+}
+
+.musictheory-pitchpicker-selected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .45rem;
+}
+
+.musictheory-pitchpicker-chip {
+    align-items: center;
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: .8rem;
+    gap: .25rem;
+    padding: .15rem .35rem .15rem .6rem;
+}
+
+.musictheory-pitchpicker-chip-action {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    line-height: 1;
+    padding: .1rem .25rem;
+}
+
+.musictheory-pitchpicker-hidden .musictheory-pitchpicker-controls,
+.musictheory-pitchpicker-hidden .musictheory-pitchpicker-status,
+.musictheory-pitchpicker-hidden .musictheory-pitchpicker-keyboard,
+.musictheory-pitchpicker-hidden .musictheory-pitchpicker-selected {
+    display: none;
+}
+
+/* In review mode, show the submitted note names without the input keyboard. */
+.musictheory-pitchpicker-readonly .musictheory-pitchpicker-controls,
+.musictheory-pitchpicker-readonly .musictheory-pitchpicker-keyboard {
+    display: none;
+}
+
+.musictheory-pitchpicker-readonly {
+    margin-top: .25rem;
+}
+
+@media (max-width: 767.98px) {
+    .musictheory-pitchpicker-octave {
+        height: 7.5rem;
+    }
+
+    .musictheory-pitchpicker-key.is-white {
+        height: 7.5rem;
+    }
+
+    .musictheory-pitchpicker-key.is-black {
+        height: 4.7rem;
+        width: 1.7rem;
+    }
+}

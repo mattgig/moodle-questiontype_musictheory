@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="question/type/musictheory/db" VERSION="20261212" COMMENT="XMLDB file for Moodle question/type/musictheory"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="qtype_musictheory" COMMENT="Options for musictheory questions">
+      <FIELDS>
+
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" UNSIGNED="true" SEQUENCE="true"
+               NEXT="questionid"/>
+
+        <FIELD NAME="questionid" TYPE="int" LENGTH="10" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="id" NEXT="musictheory_musicqtype"/>
+
+        <FIELD NAME="musictheory_musicqtype" TYPE="char" LENGTH="150" NOTNULL="true"
+               SEQUENCE="false" PREVIOUS="questionid" NEXT="musictheory_gradingstrategy"/>
+
+        <FIELD NAME="musictheory_gradingstrategy" TYPE="char" LENGTH="150" NOTNULL="true"
+               SEQUENCE="false" PREVIOUS="musictheory_musicqtype" NEXT="musictheory_optionsxml"/>
+
+        <FIELD NAME="musictheory_optionsxml" TYPE="text" NOTNULL="false"
+               SEQUENCE="false" PREVIOUS="musictheory_gradingstrategy" NEXT="musictheory_randomoptionsxml"/>
+
+        <FIELD NAME="musictheory_randomoptionsxml" TYPE="text" NOTNULL="false"
+               SEQUENCE="false" PREVIOUS="musictheory_optionsxml" NEXT="musictheory_reference"/>
+
+        <FIELD NAME="musictheory_reference" TYPE="char" LENGTH="10" NOTNULL="false"
+               SEQUENCE="false" PREVIOUS="musictheory_randomoptionsxml" NEXT="musictheory_replaylimit"/>
+
+        <FIELD NAME="musictheory_replaylimit" TYPE="int" LENGTH="10" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="musictheory_reference" NEXT="musictheory_tempo"/>
+
+        <FIELD NAME="musictheory_tempo" TYPE="int" LENGTH="10" NOTNULL="true" UNSIGNED="true" DEFAULT="90"
+               SEQUENCE="false" PREVIOUS="musictheory_replaylimit" NEXT="musictheory_instrument"/>
+
+        <FIELD NAME="musictheory_instrument" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="piano"
+               SEQUENCE="false" PREVIOUS="musictheory_tempo" NEXT="musictheory_playanswer"/>
+
+        <FIELD NAME="musictheory_playanswer" TYPE="int" LENGTH="4" NOTNULL="true" UNSIGNED="true" DEFAULT="1"
+               SEQUENCE="false" PREVIOUS="musictheory_instrument" NEXT="musictheory_studentinstrument"/>
+
+        <FIELD NAME="musictheory_studentinstrument" TYPE="int" LENGTH="4" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="musictheory_playanswer" NEXT="musictheory_metronome"/>
+
+        <FIELD NAME="musictheory_metronome" TYPE="int" LENGTH="4" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="musictheory_studentinstrument" NEXT="musictheory_countin"/>
+
+        <FIELD NAME="musictheory_countin" TYPE="int" LENGTH="4" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="musictheory_metronome" NEXT="musictheory_useembeddedaudio"/>
+
+        <FIELD NAME="musictheory_useembeddedaudio" TYPE="int" LENGTH="4" NOTNULL="true" UNSIGNED="true"
+               DEFAULT="0" SEQUENCE="false" PREVIOUS="musictheory_countin" NEXT="musictheory_intervalplayback"/>
+
+        <FIELD NAME="musictheory_intervalplayback" TYPE="char" LENGTH="10" NOTNULL="true" DEFAULT="melodic"
+               SEQUENCE="false" PREVIOUS="musictheory_useembeddedaudio" NEXT="musictheory_showfirstnote"/>
+
+        <FIELD NAME="musictheory_showfirstnote" TYPE="int" LENGTH="4" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="musictheory_intervalplayback" NEXT="musictheory_alloweddurations"/>
+
+        <FIELD NAME="musictheory_alloweddurations" TYPE="char" LENGTH="255" NOTNULL="false"
+               SEQUENCE="false" PREVIOUS="musictheory_showfirstnote" NEXT="musictheory_notenaming"/>
+
+        <FIELD NAME="musictheory_notenaming" TYPE="char" LENGTH="30" NOTNULL="true"
+               SEQUENCE="false" PREVIOUS="musictheory_alloweddurations" NEXT="musictheory_keyboardinput"/>
+
+        <FIELD NAME="musictheory_keyboardinput" TYPE="int" LENGTH="4" NOTNULL="true" UNSIGNED="true"
+               DEFAULT="0" SEQUENCE="false" PREVIOUS="musictheory_notenaming" NEXT="shownumcorrect"/>
+
+        <FIELD NAME="shownumcorrect" TYPE="int" LENGTH="2" NOTNULL="true" UNSIGNED="true" DEFAULT="0"
+               SEQUENCE="false" PREVIOUS="musictheory_keyboardinput"/>
+
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id" NEXT="questionid"/>
+        <KEY NAME="questionid" TYPE="foreign" FIELDS="questionid" REFTABLE="question" REFFIELDS="id" PREVIOUS="primary"/>
+      </KEYS>
+    </TABLE>
+  </TABLES>
+</XMLDB>
