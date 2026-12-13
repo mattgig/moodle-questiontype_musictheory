@@ -125,6 +125,16 @@ class qtype_musictheory_keysignature_write_renderer extends qtype_musictheory_re
  */
 class qtype_musictheory_keysignature_identify_renderer extends qtype_musictheory_renderer {
     /**
+     * Returns a client-side options XML with the graded key removed.
+     *
+     * @param mixed $question
+     * @return string
+     */
+    protected function client_options_xml($question): string {
+        return self::strip_xml_elements(parent::client_options_xml($question), ['key']);
+    }
+
+    /**
      * Handles the formulation and controls operation.
      *
      * @param question_attempt $qa The parameter value.
@@ -146,7 +156,7 @@ class qtype_musictheory_keysignature_identify_renderer extends qtype_musictheory
         $moduleparams = [
             [
                 'inputname'        => $inputname,
-                'optionsxml'       => $question->musictheory_optionsxml,
+                'optionsxml'       => $this->client_options_xml($question),
                 'readonly'         => true,
                 'initialinput'     => $correctanswer,
                 'correctresponse'  => null,

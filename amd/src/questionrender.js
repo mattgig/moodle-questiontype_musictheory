@@ -398,11 +398,14 @@ NS.questionRender.convertOptionsXMLtoObjectLiteral = function (optionsXML,
       }
       break;
     case 'keysignature-write':
-    case 'keysignature-identify':
       options.clef = optionsNode.getElementsByTagName(
           'clef')[0].firstChild.nodeValue;
       options.key = optionsNode.getElementsByTagName(
           'key')[0].firstChild.nodeValue;
+      break;
+    case 'keysignature-identify':
+      options.clef = optionsNode.getElementsByTagName(
+          'clef')[0].firstChild.nodeValue;
       break;
     case 'interval-write':
     case 'interval-identify':
@@ -418,7 +421,6 @@ NS.questionRender.convertOptionsXMLtoObjectLiteral = function (optionsXML,
           optionsNode.getElementsByTagName('register')[0].firstChild.nodeValue;
       break;
     case 'scale-write':
-    case 'scale-identify':
       options.clef = optionsNode.getElementsByTagName(
           'clef')[0].firstChild.nodeValue;
       options.givenNote = [];
@@ -435,6 +437,16 @@ NS.questionRender.convertOptionsXMLtoObjectLiteral = function (optionsXML,
       options.includeKS = (options.includeKS === 'true');
       options.scaleType = optionsNode.getElementsByTagName(
           'scaletype')[0].firstChild.nodeValue;
+      break;
+    case 'scale-identify':
+      options.clef = optionsNode.getElementsByTagName(
+          'clef')[0].firstChild.nodeValue;
+      options.includeKS =
+          optionsNode.getElementsByTagName(
+              'displaykeysignature')[0].firstChild.nodeValue;
+      options.includeKS = (options.includeKS === 'true');
+      options.keySignature = (additionalParams && additionalParams.keysignature) ?
+          additionalParams.keysignature : [];
       break;
     case 'chordquality-write':
     case 'chordquality-identify':
@@ -1390,24 +1402,10 @@ NS.XMLConverter.prototype.getScaleIdentifyXML = function(input) {
   var i,
       noteParts,
       keySign,
-      key = this.options.givenNote.ltr + this.options.givenNote.acc,
       stateXML,
-      resp,
-      scaleLength;
+      resp;
 
-  if (this.options.scaleType === 'major') {
-    key += 'M';
-  }
-  else {
-    key += 'm';
-  }
-
-  if (this.options.includeKS) {
-    keySign = NS.getKeySign(key, this.options.clef);
-  }
-  else {
-    keySign = [];
-  }
+  keySign = this.options.includeKS ? (this.options.keySignature || []) : [];
 
   stateXML = '<MusThGUI canvasEditable="' + this.options.editable +
       '" accidentalCarryOver="' + this.options.includeKS + '">\n';
@@ -1440,27 +1438,6 @@ NS.XMLConverter.prototype.getScaleIdentifyXML = function(input) {
         stateXML += '<Note letter="' + noteParts.ltr + '" ';
         stateXML += 'register="' + noteParts.reg + '" ';
         stateXML += 'accidental="' + noteParts.acc + '" ';
-        stateXML += 'noteValue="whole" editable="false" />';
-        stateXML += '</NoteColumn>';
-      }
-      else {
-        stateXML += '<NoteColumn maxNotes="1" />';
-      }
-    }
-  }
-  else {
-    if (this.options.scaleType === 'melodic') {
-      scaleLength = 15;
-    }
-    else {
-      scaleLength = 8;
-    }
-    for (i = 0; i < scaleLength; i++) {
-      if (i === 0) {
-        stateXML += '<NoteColumn maxNotes="1">';
-        stateXML += '<Note letter="' + this.options.givenNote.ltr + '" ';
-        stateXML += 'register="' + this.options.givenNote.reg + '" ';
-        stateXML += 'accidental="' + this.options.givenNote.acc + '" ';
         stateXML += 'noteValue="whole" editable="false" />';
         stateXML += '</NoteColumn>';
       }

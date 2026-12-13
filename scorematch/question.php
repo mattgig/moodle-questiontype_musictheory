@@ -292,7 +292,11 @@ class qtype_musictheory_score_match extends qtype_musictheory_question implement
                 continue;
             }
             $prompt['id'] = (string) ($prompt['id'] ?? ('prompt' . ($index + 1)));
-            $prompt['label'] = (string) ($prompt['label'] ?? ('Clip ' . ($index + 1)));
+            $prompt['label'] = (string) ($prompt['label'] ?? get_string(
+                'scorematch_clipn',
+                'qtype_musictheory',
+                $index + 1
+            ));
             $prompt['correct'] = isset($prompt['correct']) && is_array($prompt['correct'])
                     ? array_values($prompt['correct']) : [];
             $result[] = $prompt;
@@ -307,7 +311,7 @@ class qtype_musictheory_score_match extends qtype_musictheory_question implement
      * @return string
      */
     public function get_prompt_label(array $prompt): string {
-        return (string) ($prompt['label'] ?? 'Clip');
+        return (string) ($prompt['label'] ?? get_string('scorematch_clip', 'qtype_musictheory'));
     }
 
     /**

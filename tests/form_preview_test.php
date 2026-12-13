@@ -59,6 +59,20 @@ final class form_preview_test extends advanced_testcase {
     }
 
     /**
+     * Numeric-keyed checkbox groups normalise to their music-token values.
+     */
+    public function test_checkbox_values_with_numeric_keys(): void {
+        $values = \qtype_musictheory\local\form_options::checkbox_values([
+            'musictheory_alloweddurations' => [
+                0 => 'h.',
+                1 => '',
+                2 => 'q*2/3',
+            ],
+        ], 'musictheory_alloweddurations');
+        $this->assertSame(['h.', 'q*2/3'], $values);
+    }
+
+    /**
      * Random harmonic-function writing previews produce usable data.
      */
     public function test_random_write_preview(): void {

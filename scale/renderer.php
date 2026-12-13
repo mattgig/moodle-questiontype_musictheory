@@ -143,6 +143,19 @@ class qtype_musictheory_scale_write_renderer extends qtype_musictheory_renderer 
  */
 class qtype_musictheory_scale_identify_renderer extends qtype_musictheory_renderer {
     /**
+     * Returns a client-side options XML with the graded scale removed.
+     *
+     * @param mixed $question
+     * @return string
+     */
+    protected function client_options_xml($question): string {
+        return self::strip_xml_elements(
+            parent::client_options_xml($question),
+            ['tonic', 'scaletype', 'possiblescalesinresponse']
+        );
+    }
+
+    /**
      * Handles the formulation and controls operation.
      *
      * @param question_attempt $qa The parameter value.
@@ -186,15 +199,21 @@ class qtype_musictheory_scale_identify_renderer extends qtype_musictheory_render
 
         $initialinput = (string) $scale;
 
+        $ismajor = ($question->musictheory_scaletype === 'major');
+        $keysign = new KeySignature($tonic, $ismajor, $question->musictheory_clef);
+        $keysignature = !empty($question->musictheory_displaykeysignature) ?
+                array_values(array_filter(explode(',', (string) $keysign))) : [];
+
         $moduleparams = [
             [
                 'inputname' => $tonicletterselectid,
-                'optionsxml' => $question->musictheory_optionsxml,
+                'optionsxml' => $this->client_options_xml($question),
                 'readonly' => true,
                 'initialinput' => $initialinput,
                 'correctresponse' => null,
                 'correctrespstr' => get_string('correctansweris', 'qtype_musictheory'),
                 'additionalparams' => [
+                    'keysignature' => $keysignature,
                 ],
             ],
         ];

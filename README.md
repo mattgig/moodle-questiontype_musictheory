@@ -3,7 +3,7 @@
 A Moodle question type for music theory notation, identification, dictation,
 keyboard input and score-based exercises.
 
-**Current release:** 2.9.10  
+**Current release:** 2.9.11  
 **Moodle:** 5.2 and 5.3  
 **PHP:** 8.3 or later
 

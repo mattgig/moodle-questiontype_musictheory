@@ -442,12 +442,43 @@ class composition {
      * @return string[]|null
      */
     private static function fill_measure(int $remaining, array $allowed, int $depth = 0): ?array {
+        $failed = [];
+        return self::fill_measure_search($remaining, $allowed, $depth, $failed);
+    }
+
+    /**
+     * Recursive worker for {@see fill_measure()}.
+     *
+     * @param int $remaining
+     * @param string[] $allowed
+     * @param int $depth
+     * @param array $failed Failed (remaining, depth) states.
+     * @return string[]|null
+     */
+    private static function fill_measure_search(int $remaining, array $allowed, int $depth, array &$failed): ?array {
         if ($remaining === 0) {
             return [];
         }
         if ($remaining < 0 || $depth > 24) {
             return null;
         }
+
+        // A measure longer than the remaining depth can hold cannot be filled.
+        $maxduration = 0;
+        foreach ($allowed as $token) {
+            if (isset(self::TWELFTHS[$token])) {
+                $maxduration = max($maxduration, self::TWELFTHS[$token]);
+            }
+        }
+        if ($maxduration <= 0 || $remaining > (24 - $depth + 1) * $maxduration) {
+            return null;
+        }
+
+        $statekey = $remaining . ':' . $depth;
+        if (isset($failed[$statekey])) {
+            return null;
+        }
+
         $choices = [];
         foreach ($allowed as $token) {
             if (!isset(self::TWELFTHS[$token])) {
@@ -459,6 +490,7 @@ class composition {
             }
         }
         if (empty($choices)) {
+            $failed[$statekey] = true;
             return null;
         }
         for ($i = count($choices) - 1; $i > 0; $i--) {
@@ -471,12 +503,13 @@ class composition {
             return $b[1] <=> $a[1];
         });
         foreach ($choices as $choice) {
-            $sub = self::fill_measure($remaining - $choice[1], $allowed, $depth + 1);
+            $sub = self::fill_measure_search($remaining - $choice[1], $allowed, $depth + 1, $failed);
             if ($sub !== null) {
                 array_unshift($sub, $choice[0]);
                 return $sub;
             }
         }
+        $failed[$statekey] = true;
         return null;
     }
 

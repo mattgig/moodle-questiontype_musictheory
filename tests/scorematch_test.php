@@ -76,6 +76,21 @@ final class scorematch_test extends advanced_testcase {
     }
 
     /**
+     * Missing prompt labels use the localized default.
+     */
+    public function test_default_prompt_label_is_localized(): void {
+        $question = $this->make_question();
+        $data = $question->musictheory_scorematch;
+        $data['prompts'] = [['id' => 'p1', 'audio' => ['fromMeasure' => 1, 'toMeasure' => 1]]];
+        $question->musictheory_scorematch = $data;
+        $prompts = $question->get_prompts();
+        $this->assertSame(
+            get_string('scorematch_clipn', 'qtype_musictheory', 1),
+            $prompts[0]['label']
+        );
+    }
+
+    /**
      * Correct response is a student-format JSON string.
      */
     public function test_correct_response(): void {

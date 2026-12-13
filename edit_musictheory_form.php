@@ -168,8 +168,11 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $mform->setDefault('musictheory_notenaming', '');
         $mform->addHelpButton('musictheory_notenaming', 'notenaming', 'qtype_musictheory');
 
+        if (!\qtype_musictheory\local\subtype_registry::exists($currentmusicqtype)) {
+            $currentmusicqtype = 'note-write';
+        }
         $st = new qtype_musictheory_strategy_all_or_nothing();
-        $class = 'qtype_musictheory_' . str_replace('-', '_', $currentmusicqtype);
+        $class = \qtype_musictheory\local\subtype_registry::get_question_class($currentmusicqtype);
         $qu = new $class($st);
         $supportedgradingstrategies = $qu->get_supported_grading_strategies();
         $selectoptionsgradingstrategy = [];
@@ -1607,10 +1610,12 @@ class qtype_musictheory_edit_form extends question_edit_form {
         }
 
         $elements = [];
+        $index = 0;
         foreach ($options as $value => $label) {
-            $elementname = $questionfield . '[' . $value . ']';
+            $elementname = $questionfield . '[' . $index . ']';
             $element = $mform->createElement('advcheckbox', $elementname, '', $label, null, ['', $value]);
             $elements[] = $element;
+            $index++;
         }
         $mform->addGroup(
             $elements,
@@ -1619,11 +1624,13 @@ class qtype_musictheory_edit_form extends question_edit_form {
             [' '],
             false
         );
+        $index = 0;
         foreach ($options as $value => $label) {
             $mform->setDefault(
-                $questionfield . '[' . $value . ']',
+                $questionfield . '[' . $index . ']',
                 in_array($value, $defaults, true) ? $value : ''
             );
+            $index++;
         }
         if ($helpkey !== null) {
             $mform->addHelpButton($questionfield . '_group', $helpkey, 'qtype_musictheory');
@@ -1809,26 +1816,18 @@ class qtype_musictheory_edit_form extends question_edit_form {
     }
 
     /**
-     * Returns submitted checkbox-group values without filtering their keys.
+     * Returns submitted checkbox-group values from the Moodle parameter API.
      *
-     * Moodle's optional_param_array() accepts only alphanumeric, underscore and
-     * hyphen keys. Some checkbox values are music tokens (for example 'h.' or
-     * 'q*2/3'), so they must be read directly to keep those keys intact.
+     * Checkbox elements use numeric names (for example field[0]) and keep the
+     * music token as their value, so the parameter API can handle the group
+     * safely without inspecting $_POST directly.
      *
      * @param string $field The form field name.
-     * @return array|null The sanitised values, or null when not submitted.
+     * @return array|null The values, or null when not submitted.
      */
     private function submitted_checkbox_values(string $field): ?array {
-        if (!isset($_POST[$field]) || !is_array($_POST[$field])) {
-            return null;
-        }
-        $values = [];
-        foreach ($_POST[$field] as $key => $value) {
-            if (is_scalar($value)) {
-                $values[(string) $key] = clean_param($value, PARAM_RAW);
-            }
-        }
-        return $values;
+        $values = optional_param_array($field, null, PARAM_RAW);
+        return is_array($values) ? $values : null;
     }
 
     /**
@@ -1911,13 +1910,15 @@ class qtype_musictheory_edit_form extends question_edit_form {
             foreach ($groupelementlist as $element) {
                 $groupelements[$element->getName()] = $element;
             }
+            $index = 0;
             foreach ($options as $value => $label) {
-                $elementname = $field . '[' . $value . ']';
+                $elementname = $field . '[' . $index . ']';
                 if (isset($groupelements[$elementname])) {
                     $groupelements[$elementname]->setValue(
                         in_array((string) $value, array_map('strval', $selected), true) ? $value : ''
                     );
                 }
+                $index++;
             }
         }
 

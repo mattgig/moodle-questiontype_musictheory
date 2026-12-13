@@ -610,5 +610,11 @@ function xmldb_qtype_musictheory_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121210, 'qtype', 'musictheory');
     }
 
+    if ($oldversion < 2026121211) {
+        // Refresh assets after the MDL Shield security and robustness fixes.
+        purge_caches(['theme' => true, 'js' => true]);
+        upgrade_plugin_savepoint(true, 2026121211, 'qtype', 'musictheory');
+    }
+
     return true;
 }

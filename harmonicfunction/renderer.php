@@ -142,6 +142,19 @@ class qtype_musictheory_harmonicfunction_write_renderer extends qtype_musictheor
  */
 class qtype_musictheory_harmonicfunction_identify_renderer extends qtype_musictheory_renderer {
     /**
+     * Returns a client-side options XML with the graded function removed.
+     *
+     * @param mixed $question
+     * @return string
+     */
+    protected function client_options_xml($question): string {
+        return self::strip_xml_elements(
+            parent::client_options_xml($question),
+            ['harmonicfunction', 'harmonicfunction-responsetypes']
+        );
+    }
+
+    /**
      * Handles the formulation and controls operation.
      *
      * @param question_attempt $qa The parameter value.
@@ -194,7 +207,7 @@ class qtype_musictheory_harmonicfunction_identify_renderer extends qtype_musicth
         $moduleparams = [
             [
                 'inputname'        => $hfprimaryselectid,
-                'optionsxml'       => $question->musictheory_optionsxml,
+                'optionsxml'       => $this->client_options_xml($question),
                 'readonly'         => true,
                 'initialinput'     => $initialinput,
                 'correctresponse'  => null,

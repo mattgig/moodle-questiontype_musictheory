@@ -134,6 +134,19 @@ final class composition_test extends advanced_testcase {
     }
 
     /**
+     * Extreme time signatures must not make the generator backtrack forever.
+     */
+    public function test_generate_rhythm_extreme_timesig(): void {
+        composition::set_seed(123);
+        $body = composition::generate_rhythm('32/1', 1, [
+            'durations' => ['q'],
+            'restprobability' => 0,
+        ]);
+        $rhythm = Rhythm::parse('32/1', $body);
+        $this->assertNotNull($rhythm);
+    }
+
+    /**
      * Generated polyphony has the requested number of valid voices.
      */
     public function test_generate_polyphony(): void {

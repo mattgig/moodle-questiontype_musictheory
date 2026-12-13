@@ -192,10 +192,7 @@ class note_names {
         }
 
         $name = self::format_note($letter, $accidental, $system);
-        if ($system === self::FIXEDDO_SYMBOLS || $system === self::FIXEDDO_WORDS) {
-            return $name . ' ' . get_string($major ? 'major' : 'minor', 'qtype_musictheory');
-        }
-        return $name . ' ' . ($major ? 'major' : 'minor');
+        return $name . ' ' . get_string($major ? 'major' : 'minor', 'qtype_musictheory');
     }
 
     /**
@@ -210,9 +207,6 @@ class note_names {
         $major = ($mode === 'M');
         if ($system === self::GERMAN) {
             return $major ? 'Dur' : 'Moll';
-        }
-        if ($system === self::ENGLISH) {
-            return $major ? 'Major' : 'Minor';
         }
         return get_string($major ? 'major' : 'minor', 'qtype_musictheory');
     }
@@ -232,15 +226,6 @@ class note_names {
                 'natural' => 'Natürliches Moll',
                 'harmonic' => 'Harmonisches Moll',
                 'melodic' => 'Melodisches Moll',
-            ];
-            return $terms[$scaletype] ?? $scaletype;
-        }
-        if ($system === self::ENGLISH) {
-            $terms = [
-                'major' => 'Major',
-                'natural' => 'Natural minor',
-                'harmonic' => 'Harmonic minor',
-                'melodic' => 'Melodic minor',
             ];
             return $terms[$scaletype] ?? $scaletype;
         }
@@ -265,16 +250,13 @@ class note_names {
             ];
             return $terms[$quality] ?? $quality;
         }
-        if ($system === self::ENGLISH) {
-            $terms = [
-                'major' => 'Major',
-                'minor' => 'Minor',
-                'augmented' => 'Augmented',
-                'diminished' => 'Diminished',
-            ];
-            return $terms[$quality] ?? $quality;
-        }
-        return get_string($quality, 'qtype_musictheory');
+        $keys = [
+            'major' => 'major',
+            'minor' => 'minor',
+            'augmented' => 'augmented',
+            'diminished' => 'diminished',
+        ];
+        return isset($keys[$quality]) ? get_string($keys[$quality], 'qtype_musictheory') : $quality;
     }
 
     /**
@@ -293,16 +275,6 @@ class note_names {
                 'M' => 'groß',
                 'P' => 'rein',
                 'A' => 'übermäßig',
-            ];
-            return $terms[$quality] ?? $quality;
-        }
-        if ($system === self::ENGLISH) {
-            $terms = [
-                'D' => 'Diminished',
-                'm' => 'Minor',
-                'M' => 'Major',
-                'P' => 'Perfect',
-                'A' => 'Augmented',
             ];
             return $terms[$quality] ?? $quality;
         }
@@ -333,15 +305,9 @@ class note_names {
             ];
             return $terms[(int) $size] ?? (string) $size;
         }
-        if ($system === self::ENGLISH) {
-            $terms = [
-                2 => 'second', 3 => 'third', 4 => 'fourth', 5 => 'fifth', 6 => 'sixth',
-                7 => 'seventh', 8 => 'octave', 9 => 'ninth', 10 => 'tenth', 11 => 'eleventh',
-                12 => 'twelfth', 13 => 'thirteenth',
-            ];
-            return $terms[(int) $size] ?? (string) $size;
-        }
-        return get_string('size' . (int) $size, 'qtype_musictheory');
+        $stringkey = 'size' . (int) $size;
+        return get_string_manager()->string_exists($stringkey, 'qtype_musictheory') ?
+                get_string($stringkey, 'qtype_musictheory') : (string) $size;
     }
 
     /**

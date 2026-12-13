@@ -24,8 +24,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'qtype_musictheory';
-$plugin->version = 2026121210;
+$plugin->version = 2026121211;
 $plugin->requires = 2026042000;
 $plugin->supported = [502, 503];
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '2.9.10 for Moodle 5.2 and 5.3';
+$plugin->release = '2.9.11 for Moodle 5.2 and 5.3';

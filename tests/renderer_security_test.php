@@ -36,6 +36,10 @@ require_once($CFG->dirroot . '/question/type/rendererbase.php');
 require_once($CFG->dirroot . '/question/type/musictheory/renderer.php');
 require_once($CFG->dirroot . '/question/type/musictheory/note/renderer.php');
 require_once($CFG->dirroot . '/question/type/musictheory/chordquality/renderer.php');
+require_once($CFG->dirroot . '/question/type/musictheory/interval/renderer.php');
+require_once($CFG->dirroot . '/question/type/musictheory/keysignature/renderer.php');
+require_once($CFG->dirroot . '/question/type/musictheory/scale/renderer.php');
+require_once($CFG->dirroot . '/question/type/musictheory/harmonicfunction/renderer.php');
 
 /**
  * Unit tests for answer-safe client options XML.
@@ -56,6 +60,20 @@ final class renderer_security_test extends advanced_testcase {
         $method = new \ReflectionMethod(\qtype_musictheory_renderer::class, 'strip_xml_elements');
         $method->setAccessible(true);
         return $method->invoke(null, $xml, $tags);
+    }
+
+    /**
+     * Invokes a renderer's client options XML method.
+     *
+     * @param string $rendererclass
+     * @param object $question
+     * @return string
+     */
+    private function client_xml(string $rendererclass, object $question): string {
+        $renderer = (new \ReflectionClass($rendererclass))->newInstanceWithoutConstructor();
+        $method = new \ReflectionMethod($renderer, 'client_options_xml');
+        $method->setAccessible(true);
+        return (string) $method->invoke($renderer, $question);
     }
 
     /**
@@ -117,6 +135,69 @@ final class renderer_security_test extends advanced_testcase {
         $this->assertStringNotContainsString('<chordroot>', $clean);
         $this->assertStringNotContainsString('minor', $clean);
         $this->assertStringContainsString('<clef>bass</clef>', $clean);
+    }
+
+    /**
+     * Identify renderers must not send their graded answer to the browser.
+     */
+    public function test_identify_renderers_strip_answers(): void {
+        $interval = (object) [
+            'musictheory_optionsxml' => '<options><interval-identify><clef>treble</clef>' .
+                '<givennote><letter>C</letter><accidental>n</accidental><register>4</register></givennote>' .
+                '<direction>above</direction><size>6</size><quality>m</quality>' .
+                '</interval-identify></options>',
+        ];
+        $clean = $this->client_xml('qtype_musictheory_interval_identify_renderer', $interval);
+        $this->assertStringNotContainsString('<direction>', $clean);
+        $this->assertStringNotContainsString('<size>', $clean);
+        $this->assertStringNotContainsString('<quality>', $clean);
+        $this->assertStringContainsString('<letter>C</letter>', $clean);
+
+        $chord = (object) [
+            'musictheory_optionsxml' => '<options><chordquality-identify><clef>bass</clef>' .
+                '<chordroot><letter>E</letter><accidental>b</accidental></chordroot>' .
+                '<chordquality>minor</chordquality></chordquality-identify></options>',
+        ];
+        $clean = $this->client_xml('qtype_musictheory_chordquality_identify_renderer', $chord);
+        $this->assertStringNotContainsString('<chordroot>', $clean);
+        $this->assertStringNotContainsString('<chordquality>', $clean);
+        $this->assertStringContainsString('<clef>bass</clef>', $clean);
+
+        $key = (object) [
+            'musictheory_optionsxml' => '<options><keysignature-identify><clef>treble</clef>' .
+                '<key>GnM</key></keysignature-identify></options>',
+        ];
+        $clean = $this->client_xml('qtype_musictheory_keysignature_identify_renderer', $key);
+        $this->assertStringNotContainsString('<key>', $clean);
+        $this->assertStringContainsString('<clef>treble</clef>', $clean);
+
+        $harmonic = (object) [
+            'musictheory_optionsxml' => '<options><harmonicfunction-identify><clef>treble</clef>' .
+                '<key>CnM</key><displaykeysignature>true</displaykeysignature>' .
+                '<harmonicfunction-responsetypes><harmonicfunctiontype>diatonictriad</harmonicfunctiontype>' .
+                '</harmonicfunction-responsetypes>' .
+                '<harmonicfunction><hfprimary>V</hfprimary><hfinvext>r</hfinvext>' .
+                '<hfsecondary>none</hfsecondary></harmonicfunction></harmonicfunction-identify></options>',
+        ];
+        $clean = $this->client_xml('qtype_musictheory_harmonicfunction_identify_renderer', $harmonic);
+        $this->assertStringNotContainsString('<harmonicfunction>', $clean);
+        $this->assertStringNotContainsString('<hfprimary>', $clean);
+        $this->assertStringContainsString('<key>CnM</key>', $clean);
+        $this->assertStringContainsString('<clef>treble</clef>', $clean);
+
+        $scale = (object) [
+            'musictheory_optionsxml' => '<options><scale-identify><clef>treble</clef>' .
+                '<tonic><letter>D</letter><accidental>n</accidental><register>4</register></tonic>' .
+                '<displaykeysignature>true</displaykeysignature><scaletype>major</scaletype>' .
+                '<possiblescalesinresponse><possiblescaletype>major</possiblescaletype>' .
+                '</possiblescalesinresponse></scale-identify></options>',
+        ];
+        $clean = $this->client_xml('qtype_musictheory_scale_identify_renderer', $scale);
+        $this->assertStringNotContainsString('<tonic>', $clean);
+        $this->assertStringNotContainsString('<scaletype>', $clean);
+        $this->assertStringNotContainsString('<possiblescalesinresponse>', $clean);
+        $this->assertStringContainsString('<clef>treble</clef>', $clean);
+        $this->assertStringContainsString('<displaykeysignature>true</displaykeysignature>', $clean);
     }
 
     /**

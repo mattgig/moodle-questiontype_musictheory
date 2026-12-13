@@ -140,6 +140,19 @@ class qtype_musictheory_interval_write_renderer extends qtype_musictheory_render
  */
 class qtype_musictheory_interval_identify_renderer extends qtype_musictheory_renderer {
     /**
+     * Returns a client-side options XML with the graded interval removed.
+     *
+     * @param mixed $question
+     * @return string
+     */
+    protected function client_options_xml($question): string {
+        return self::strip_xml_elements(
+            parent::client_options_xml($question),
+            ['direction', 'size', 'quality']
+        );
+    }
+
+    /**
      * Handles the formulation and controls operation.
      *
      * @param question_attempt $qa The parameter value.
@@ -167,7 +180,7 @@ class qtype_musictheory_interval_identify_renderer extends qtype_musictheory_ren
         $moduleparams = [
             [
                 'inputname'        => $sizeselectid,
-                'optionsxml'       => $question->musictheory_optionsxml,
+                'optionsxml'       => $this->client_options_xml($question),
                 'readonly'         => true,
                 'initialinput'     => $initialinput,
                 'correctresponse'  => null,

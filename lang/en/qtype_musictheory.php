@@ -726,6 +726,7 @@ $string['scorematch_audiomode_region'] = 'Score region';
 $string['scorematch_audioregion'] = 'Region';
 $string['scorematch_clear'] = 'Clear';
 $string['scorematch_clip'] = 'Clip';
+$string['scorematch_clipn'] = 'Clip {$a}';
 $string['scorematch_clips'] = 'Audio clips';
 $string['scorematch_correcttargets'] = 'Correct targets';
 $string['scorematch_dropclips'] = 'Drop clips here';

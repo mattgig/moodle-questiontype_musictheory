@@ -234,6 +234,8 @@ class repairer {
         $row->musictheory_studentinstrument = $temp->musictheory_studentinstrument;
         $row->musictheory_metronome = $temp->musictheory_metronome;
         $row->musictheory_intervalplayback = $temp->musictheory_intervalplayback;
+        $row->musictheory_notenaming = (string) ($temp->musictheory_notenaming ?? '');
+        $row->musictheory_keyboardinput = (int) ($temp->musictheory_keyboardinput ?? 0);
         return $row;
     }
 

@@ -171,11 +171,11 @@ class qtype_musictheory extends question_type {
 
         $class = \qtype_musictheory\local\subtype_registry::get_question_class($subtype);
 
+        $dummy = new $class(new qtype_musictheory_strategy_all_or_nothing());
+        $strategies = $dummy->get_supported_grading_strategies();
         $gradingstrategyname = isset($options->musictheory_gradingstrategy) ?
-                (string) $options->musictheory_gradingstrategy : '';
-        if (!class_exists($gradingstrategyname)) {
-            $dummy = new $class(new qtype_musictheory_strategy_all_or_nothing());
-            $strategies = $dummy->get_supported_grading_strategies();
+                trim((string) $options->musictheory_gradingstrategy) : '';
+        if (!in_array($gradingstrategyname, $strategies, true)) {
             $gradingstrategyname = isset($strategies[0]) ? $strategies[0]
                     : 'qtype_musictheory_strategy_all_or_nothing';
         }

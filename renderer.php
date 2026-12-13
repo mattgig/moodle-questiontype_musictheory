@@ -521,7 +521,7 @@ class qtype_musictheory_renderer extends qtype_renderer {
      * @param array $events Audio events as built by \qtype_musictheory\local\audio.
      * @param float $tempo Tempo in beats per minute.
      * @param string $instrument Instrument preset (piano, epiano, organ, guitar).
-     * @param string $label The button label.
+     * @param string|null $label The button label.
      * @param int $replaylimit Maximum replays (0 = unlimited).
      * @param string|null $instrumentselectid Id of a student instrument selector to honour.
      * @param string|null $temposliderid Id of a student tempo slider to honour.
@@ -538,13 +538,13 @@ class qtype_musictheory_renderer extends qtype_renderer {
         array $events,
         float $tempo = 90.0,
         string $instrument = 'piano',
-        string $label = null,
+        ?string $label = null,
         int $replaylimit = 0,
-        string $instrumentselectid = null,
-        string $temposliderid = null,
+        ?string $instrumentselectid = null,
+        ?string $temposliderid = null,
         bool $metronome = false,
         int $beatspermeasure = 4,
-        string $metronometoggleid = null,
+        ?string $metronometoggleid = null,
         string $cssclass = '',
         bool $countin = false,
         string $timesig = '',
