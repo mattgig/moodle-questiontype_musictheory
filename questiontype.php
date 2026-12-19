@@ -22,6 +22,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+defined('MOODLE_INTERNAL') || die();
+
+require_once(__DIR__ . '/question.php');
+
 /**
  * The musictheory question type.
  *
@@ -77,6 +81,7 @@ class qtype_musictheory extends question_type {
             // "Failed to load question options" debug output and can fill
             // coherent defaults below.
             $question->options = new \stdClass();
+            $question->options->answers = [];
             $question->hints = isset($question->id)
                     ? $DB->get_records('question_hints', ['questionid' => $question->id], 'id ASC')
                     : [];
@@ -119,8 +124,53 @@ class qtype_musictheory extends question_type {
         if (!isset($question->options->musictheory_gradingstrategy)) {
             $question->options->musictheory_gradingstrategy = '';
         }
+        if (!isset($question->options->answers)) {
+            $question->options->answers = [];
+        }
 
         return $result;
+    }
+
+    /**
+     * Fills missing question option fields with sensible defaults.
+     *
+     * @param object $question
+     * @return void
+     */
+    private function apply_default_options($question) {
+        $defaults = new \stdClass();
+        $this->set_default_options($defaults);
+        foreach (get_object_vars($defaults) as $name => $value) {
+            if ($name === 'musictheory_musicqtype' || $name === 'musictheory_gradingstrategy') {
+                continue;
+            }
+            if (!isset($question->$name)) {
+                $question->$name = $value;
+            }
+        }
+        $listfields = [
+            'musictheory_clef_random',
+            'musictheory_mode_random',
+            'musictheory_direction_random',
+            'musictheory_quality_random',
+            'musictheory_size_random',
+            'musictheory_scaletype_random',
+            'musictheory_chordquality_random',
+            'musictheory_harmonicfunctiontype_random',
+            'musictheory_hfidentifyresponsetypes',
+            'musictheory_possiblescalesinresponse',
+        ];
+        foreach ($listfields as $field) {
+            if (!isset($question->$field)) {
+                $question->$field = [];
+            }
+        }
+        if (!isset($question->musictheory_optionsxml)) {
+            $question->musictheory_optionsxml = '';
+        }
+        if (!isset($question->musictheory_randomoptionsxml)) {
+            $question->musictheory_randomoptionsxml = '';
+        }
     }
 
     /**
@@ -348,14 +398,12 @@ class qtype_musictheory extends question_type {
      * method, after the additional options have been added.
      */
     public function initialise_options_from_xml($question) {
-        if (!isset($question->musictheory_optionsxml)) {
-            return;
-        }
-        if (empty($question->musictheory_optionsxml)) {
-            return;
+        $xml = trim((string) ($question->musictheory_optionsxml ?? ''));
+        if ($xml === '') {
+            return $question;
         }
 
-        $options = $this->parse_options_xml($question->musictheory_optionsxml);
+        $options = $this->parse_options_xml($xml);
         if ($options === null) {
             return $question;
         }
@@ -507,14 +555,12 @@ class qtype_musictheory extends question_type {
      * method, after the additional options have been added.
      */
     public function initialise_random_options_from_xml($question) {
-        if (!isset($question->musictheory_randomoptionsxml)) {
-            return;
-        }
-        if (empty($question->musictheory_randomoptionsxml)) {
-            return;
+        $xml = trim((string) ($question->musictheory_randomoptionsxml ?? ''));
+        if ($xml === '') {
+            return $question;
         }
 
-        $options = $this->parse_options_xml($question->musictheory_randomoptionsxml);
+        $options = $this->parse_options_xml($xml);
         if ($options === null) {
             return $question;
         }
@@ -782,6 +828,7 @@ class qtype_musictheory extends question_type {
             return $result;
         }
         $question->musictheory_musicqtype = $subtype;
+        $this->apply_default_options($question);
 
         // The importer temporarily places the question name in questiontext so
         // the import progress report is not blank. Restore the empty value now
@@ -1407,6 +1454,7 @@ class qtype_musictheory extends question_type {
 
         $this->initialise_options_from_xml($qo);
         $this->initialise_random_options_from_xml($qo);
+        $this->apply_default_options($qo);
 
         // The import progress report displays the question text, not the
         // question name. Musictheory questions often leave the question text
