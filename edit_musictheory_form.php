@@ -34,6 +34,9 @@ require_once(__DIR__ . '/question.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class qtype_musictheory_edit_form extends question_edit_form {
+    /** @var string The subtype currently being edited. */
+    private $currentsubtype = '';
+
     /**
      * Handles the definition inner operation.
      *
@@ -171,6 +174,8 @@ class qtype_musictheory_edit_form extends question_edit_form {
         if (!\qtype_musictheory\local\subtype_registry::exists($currentmusicqtype)) {
             $currentmusicqtype = 'note-write';
         }
+        $this->currentsubtype = $currentmusicqtype;
+        $randomquestion = (strpos($currentmusicqtype, '-random') !== false);
         $st = new qtype_musictheory_strategy_all_or_nothing();
         $class = \qtype_musictheory\local\subtype_registry::get_question_class($currentmusicqtype);
         $qu = new $class($st);
@@ -211,10 +216,9 @@ class qtype_musictheory_edit_form extends question_edit_form {
             $editmethod = 'add_keysignature_write_options';
         }
         $this->$editmethod($mform);
-        if (\qtype_musictheory\local\subtype_registry::supports_keyboard_input($currentmusicqtype)) {
-            $this->add_keyboard_input_option($mform);
+        if ($randomquestion) {
+            $this->add_random_examples_option($mform);
         }
-
         if (\qtype_musictheory\local\form_preview::supports($currentmusicqtype)) {
             $this->add_preview_options($mform);
         }
@@ -244,6 +248,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $this->add_considerregister_option($mform);
         $mform->disabledIf('musictheory_givennoteaccidental', 'musictheory_includealterations', 'notchecked');
         $mform->disabledIf('musictheory_givennoteregister', 'musictheory_considerregister', 'notchecked');
+        $this->add_keyboard_input_option($mform);
     }
 
     /**
@@ -268,6 +273,9 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $this->add_clef_option($mform, 'musictheory_clef_random', true, 'clef-random', true);
         $this->add_includealterations_option($mform);
         $this->add_considerregister_option($mform);
+        if ($this->currentsubtype === 'note-write-random') {
+            $this->add_keyboard_input_option($mform);
+        }
         $this->add_random_simplification_options($mform);
     }
 
@@ -293,21 +301,32 @@ class qtype_musictheory_edit_form extends question_edit_form {
      * Adds the optional piano keyboard input setting.
      *
      * @param object $mform The form being built.
+     * @param bool $editorpiano Whether the setting configures an auxiliary editor panel.
      */
-    private function add_keyboard_input_option($mform) {
+    private function add_keyboard_input_option($mform, bool $editorpiano = false) {
+        $this->add_section_header($mform, 'hdranswerrequirements', 'section_answerrequirements');
+        $options = $editorpiano ? [
+                '0' => get_string('keyboardinput_editor_off', 'qtype_musictheory'),
+                '1' => get_string('keyboardinput_editor_optional', 'qtype_musictheory'),
+                '2' => get_string('keyboardinput_editor_default', 'qtype_musictheory'),
+        ] : [
+                '0' => get_string('keyboardinput_off', 'qtype_musictheory'),
+                '1' => get_string('keyboardinput_optional', 'qtype_musictheory'),
+                '2' => get_string('keyboardinput_only', 'qtype_musictheory'),
+        ];
         $mform->addElement(
             'select',
             'musictheory_keyboardinput',
             get_string('keyboardinput', 'qtype_musictheory'),
-            [
-                    '0' => get_string('keyboardinput_off', 'qtype_musictheory'),
-                    '1' => get_string('keyboardinput_optional', 'qtype_musictheory'),
-                    '2' => get_string('keyboardinput_only', 'qtype_musictheory'),
-            ]
+            $options
         );
         $mform->setType('musictheory_keyboardinput', PARAM_INT);
         $mform->setDefault('musictheory_keyboardinput', 0);
-        $mform->addHelpButton('musictheory_keyboardinput', 'keyboardinput', 'qtype_musictheory');
+        $mform->addHelpButton(
+            'musictheory_keyboardinput',
+            $editorpiano ? 'keyboardinput_editor' : 'keyboardinput',
+            'qtype_musictheory'
+        );
     }
 
     /**
@@ -534,6 +553,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         ];
         $labelkey = 'musictheory_intervalelementgroup';
         $this->add_quality_size_option($mform, $questionfields, false, $labelkey);
+        $this->add_keyboard_input_option($mform);
         $this->add_interval_playback_option($mform);
     }
 
@@ -551,6 +571,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         ];
         $labelkey = 'musictheory_intervalelementgroup_random';
         $this->add_quality_size_option($mform, $questionfields, true, $labelkey);
+        $this->add_keyboard_input_option($mform);
         $this->add_interval_playback_option($mform);
         $this->add_random_simplification_options($mform);
     }
@@ -657,6 +678,9 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $this->add_clef_option($mform, 'musictheory_clef', false, 'clef');
         $this->add_note_option($mform, 'givennote', get_string('tonic', 'qtype_musictheory'), true, false);
         $this->add_scaletype_option($mform, 'musictheory_scaletype', false, 'scaletype');
+        if ($this->currentsubtype === 'scale-write') {
+            $this->add_keyboard_input_option($mform);
+        }
         $this->add_includekeysignature_option($mform);
     }
 
@@ -668,6 +692,9 @@ class qtype_musictheory_edit_form extends question_edit_form {
     private function add_scale_write_random_options($mform) {
         $this->add_clef_option($mform, 'musictheory_clef_random', true, 'clef-random');
         $this->add_scaletype_option($mform, 'musictheory_scaletype_random', true, 'scaletype-random');
+        if ($this->currentsubtype === 'scale-write-random') {
+            $this->add_keyboard_input_option($mform);
+        }
         $this->add_includekeysignature_option($mform);
         $this->add_random_simplification_options($mform);
     }
@@ -703,6 +730,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $this->add_clef_option($mform, 'musictheory_clef', false, 'clef');
         $this->add_note_option($mform, 'givennote', get_string('chordroot', 'qtype_musictheory'), true, false, false);
         $this->add_chordquality_option($mform, 'musictheory_chordquality', false, 'chordquality');
+        $this->add_keyboard_input_option($mform);
     }
 
     /**
@@ -724,6 +752,9 @@ class qtype_musictheory_edit_form extends question_edit_form {
     private function add_chordquality_write_identify_random_options($mform) {
         $this->add_clef_option($mform, 'musictheory_clef_random', true, 'clef-random');
         $this->add_chordquality_option($mform, 'musictheory_chordquality_random', true, 'chordquality-random');
+        if ($this->currentsubtype === 'chordquality-write-random') {
+            $this->add_keyboard_input_option($mform);
+        }
         $this->add_random_simplification_options($mform);
     }
 
@@ -815,6 +846,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $mform->setDefault('musictheory_melodymeasures', 1);
         $this->add_showfirstnote_option($mform);
         $this->add_allowed_durations_option($mform);
+        $this->add_keyboard_input_option($mform, true);
 
         $mform->addElement(
             'text',
@@ -912,7 +944,13 @@ class qtype_musictheory_edit_form extends question_edit_form {
                 $editormodule . '" data-musictheory-params="' .
                 htmlspecialchars(json_encode($params), ENT_QUOTES, 'UTF-8') . '"></div>');
 
-        $PAGE->requires->js_call_amd('qtype_musictheory/' . $editormodule, 'init', [$containerid]);
+        if ($editormodule === 'rhythmeditor') {
+            $PAGE->requires->js_call_amd('qtype_musictheory/rhythmeditor', 'init', [$containerid]);
+        } else if ($editormodule === 'melodyeditor') {
+            $PAGE->requires->js_call_amd('qtype_musictheory/melodyeditor', 'init', [$containerid]);
+        } else if ($editormodule === 'chordprogressioneditor') {
+            $PAGE->requires->js_call_amd('qtype_musictheory/chordprogressioneditor', 'init', [$containerid]);
+        }
     }
 
     /**
@@ -1072,6 +1110,31 @@ class qtype_musictheory_edit_form extends question_edit_form {
     }
 
     /**
+     * Adds the optional custom examples field for random subtypes.
+     *
+     * @param object $mform The form being built.
+     */
+    private function add_random_examples_option($mform) {
+        $this->add_section_header($mform, 'hdrrandomexamples', 'section_randomexamples');
+        $mform->setExpanded('hdrrandomexamples', true);
+        $mform->addElement(
+            'textarea',
+            'musictheory_randomexamples',
+            get_string('randomexamples', 'qtype_musictheory'),
+            ['rows' => 6, 'cols' => 80]
+        );
+        $mform->setType('musictheory_randomexamples', PARAM_RAW);
+        $helpid = \qtype_musictheory\local\random_examples::help_identifier($this->currentsubtype);
+        $mform->addHelpButton('musictheory_randomexamples', $helpid, 'qtype_musictheory');
+        $mform->addElement(
+            'submit',
+            'musictheory_randomexamples_insert',
+            get_string('randomexamples_insert', 'qtype_musictheory')
+        );
+        $mform->registerNoSubmitButton('musictheory_randomexamples_insert');
+    }
+
+    /**
      * Adds options that keep randomly generated notes and keys simple.
      *
      * @param object $mform The form being built.
@@ -1144,6 +1207,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $mform->setDefault('musictheory_melodymeasures', 1);
         $this->add_showfirstnote_option($mform);
         $this->add_allowed_durations_option($mform);
+        $this->add_keyboard_input_option($mform, true);
         $this->add_composition_generation_options($mform, 'melody', true);
     }
 
@@ -1195,6 +1259,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
             'id_musictheory_chordprogressionmeasures',
             $clef
         );
+        $this->add_keyboard_input_option($mform, true);
         $this->add_composition_generation_options($mform, 'chordprogression');
         $this->add_generation_button($mform, 'chordprogression', 'id_musictheory_chordprogression');
     }
@@ -1217,6 +1282,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         );
         $mform->setType('musictheory_chordprogressionmeasures', PARAM_INT);
         $mform->setDefault('musictheory_chordprogressionmeasures', 4);
+        $this->add_keyboard_input_option($mform, true);
         $this->add_composition_generation_options($mform, 'chordprogression', true);
     }
 
@@ -1313,6 +1379,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
                 '" class="ablock musictheory-polyphonyeditor" data-musictheory-params="' .
                 htmlspecialchars(json_encode($params), ENT_QUOTES, 'UTF-8') . '"></div>');
         $PAGE->requires->js_call_amd('qtype_musictheory/polyphonyeditor', 'init', [$graphicalid]);
+        $this->add_keyboard_input_option($mform, true);
         $this->add_composition_generation_options($mform, 'polyphony');
         $this->add_generation_button($mform, 'polyphony', 'id_musictheory_polyphony');
     }
@@ -1336,6 +1403,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $mform->setType('musictheory_polyphonymeasures', PARAM_INT);
         $mform->setDefault('musictheory_polyphonymeasures', 2);
         $this->add_showfirstnote_option($mform);
+        $this->add_keyboard_input_option($mform, true);
         $this->add_composition_generation_options($mform, 'polyphony', true);
     }
 
@@ -1886,6 +1954,29 @@ class qtype_musictheory_edit_form extends question_edit_form {
         }
 
         $submitteddata = $submitted !== null ? (array) $submitted : [];
+        if (
+            optional_param('musictheory_randomexamples_insert', 0, PARAM_RAW) &&
+                $submitted !== null &&
+                strpos($subtype, '-random') !== false &&
+                $mform->elementExists('musictheory_randomexamples')
+        ) {
+            $insertdata = $submitteddata;
+            foreach ($postcheckbox as $field => $values) {
+                $insertdata[$field] = $values;
+            }
+            $existingraw = isset($submitteddata['musictheory_randomexamples']) ?
+                    (string) $submitteddata['musictheory_randomexamples'] : '';
+            $existinglines = \qtype_musictheory\local\random_examples::example_lines($existingraw);
+            $example = \qtype_musictheory\local\random_examples::example_for(
+                $subtype,
+                $insertdata,
+                $existinglines
+            );
+            if ($example !== null) {
+                $newvalue = trim($existingraw) === '' ? $example : rtrim($existingraw) . "\n" . $example;
+                $mform->getElement('musictheory_randomexamples')->setValue($newvalue);
+            }
+        }
         foreach ($checkboxfields as $field => $options) {
             if (
                 $submitted !== null &&
@@ -2087,6 +2178,9 @@ class qtype_musictheory_edit_form extends question_edit_form {
         $this->add_clef_option($mform, 'musictheory_clef', false, 'clef');
         $this->add_key_option($mform, true);
         $this->add_harmonicfunction_option($mform, get_string('lbl_harmonicfunction', 'qtype_musictheory'));
+        if ($this->currentsubtype === 'harmonicfunction-write') {
+            $this->add_keyboard_input_option($mform);
+        }
         $mform->addElement('header', 'hdrdisplay', get_string('section_display', 'qtype_musictheory'));
         $this->add_includekeysignature_option($mform);
     }
@@ -2123,6 +2217,9 @@ class qtype_musictheory_edit_form extends question_edit_form {
             'harmonicfunctiontype-random',
             $this->harmonicfunction_category_presets()
         );
+        if ($this->currentsubtype === 'harmonicfunction-write-random') {
+            $this->add_keyboard_input_option($mform);
+        }
         $mform->addElement('header', 'hdrdisplay', get_string('section_display', 'qtype_musictheory'));
         $this->add_includekeysignature_option($mform);
         $this->add_random_simplification_options($mform);
@@ -2671,6 +2768,7 @@ class qtype_musictheory_edit_form extends question_edit_form {
             return $errors;
         }
         $errors += qtype_musictheory_validation::validate_form_options($data);
+        $errors += qtype_musictheory_validation::validate_random_examples($data);
         return $errors;
     }
 
@@ -2805,6 +2903,30 @@ class qtype_musictheory_validation {
                 return self::validate_score_match_options($data);
         }
         return [];
+    }
+
+    /**
+     * Validates custom example lines for random music theory questions.
+     *
+     * @param array $data The form data.
+     * @return array The validation errors.
+     */
+    public static function validate_random_examples($data) {
+        $subtype = isset($data['musictheory_musicqtype']) ?
+                (string) $data['musictheory_musicqtype'] : '';
+        if (strpos($subtype, '-random') === false) {
+            return [];
+        }
+        $raw = isset($data['musictheory_randomexamples']) ?
+                (string) $data['musictheory_randomexamples'] : '';
+        if (trim($raw) === '') {
+            return [];
+        }
+        $error = \qtype_musictheory\local\random_examples::validate_text($subtype, $raw, $data);
+        if ($error === null) {
+            return [];
+        }
+        return ['musictheory_randomexamples' => $error];
     }
 
     /**

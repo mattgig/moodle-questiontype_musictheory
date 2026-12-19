@@ -3,7 +3,7 @@
 A Moodle question type for music theory notation, identification, dictation,
 keyboard input and score-based exercises.
 
-**Current release:** 2.9.11  
+**Current release:** 2.9.16  
 **Moodle:** 5.2 and 5.3  
 **PHP:** 8.3 or later
 
@@ -28,7 +28,8 @@ guides under [`docs/`](docs):
 - Optional piano input for note, interval, scale, chord-quality and
   harmonic-function writing questions.
 - Score analysis with teacher-defined marks and score matching with audio clips.
-- Random question variants and composition generation from difficulty presets.
+- Random question variants, composition generation from difficulty presets, and
+  optional per-line custom examples with ABC support for dictation material.
 - Offline Web Audio playback, locally shipped instrument and percussion samples,
   metronome, count-in, tempo and instrument controls.
 - Flexible time signatures, allowed note lengths, reference notes, first-note
@@ -62,6 +63,7 @@ Use these links when you need a specific procedure or reference:
 - [Optional keyboard input on staff questions](docs/teacher.md#optional-keyboard-input-on-staff-questions)
 - [Rhythm, melody, chord progression and polyphony](docs/teacher.md#rhythm-melody-chord-progression-and-polyphony)
 - [Composition generation](docs/teacher.md#composition-generation)
+- [Custom examples for random questions](docs/teacher.md#custom-examples-for-random-questions)
 - [Score analysis](docs/teacher.md#score-analysis)
 - [Score matching](docs/teacher.md#score-matching)
 - [Student view and review](docs/teacher.md#student-view-and-review)

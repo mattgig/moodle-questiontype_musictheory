@@ -321,13 +321,15 @@ class qtype_musictheory_polyphony_write_random extends qtype_musictheory_polypho
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $options = \qtype_musictheory\local\composition::options_from_question($this, 'polyphony');
-        $this->musictheory_polyphony = \qtype_musictheory\local\composition::generate_polyphony(
-            $this->musictheory_polyphonytimesig,
-            (int) $this->musictheory_polyphonymeasures,
-            $this->musictheory_clef,
-            $options
-        );
+        if (!$this->apply_random_example('polyphony-write-random')) {
+            $options = \qtype_musictheory\local\composition::options_from_question($this, 'polyphony');
+            $this->musictheory_polyphony = \qtype_musictheory\local\composition::generate_polyphony(
+                $this->musictheory_polyphonytimesig,
+                (int) $this->musictheory_polyphonymeasures,
+                $this->musictheory_clef,
+                $options
+            );
+        }
         $step->set_qt_var('_var_polyphony', $this->musictheory_polyphony);
         $this->set_random_attempt_questiontext($step);
         parent::start_attempt($step, $variant);

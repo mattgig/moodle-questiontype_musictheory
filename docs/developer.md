@@ -29,7 +29,8 @@ backup/moodle2/                  Backup/restore plugin classes
 classes/
   external/get_answer_audio.php  External API for live answer playback
   local/                         Note names, audio, composition, preview,
-                                 subtype registry, repair, live-audio helpers
+                                 random examples, subtype registry, repair,
+                                 live-audio helpers
   privacy/provider.php           Null privacy provider
 lib/MusicTheory/                 PHP music theory library (notes, intervals,
                                  scales, chords, rhythms, progressions, ABC)
@@ -95,6 +96,7 @@ Important front-end modules:
 | Module | Purpose |
 | --- | --- |
 | `pitchpicker.js` | Accessible piano input, keyboard mode, selected-note chips |
+| `keyboardpanel.js` | Collapsible piano panel used as an auxiliary input method by the melody, chord-progression and polyphony editors |
 | `questionrender.js` | Staff rendering and question/editor bridge |
 | `melodyeditor.js`, `rhythmeditor.js`, `chordprogressioneditor.js`, `polyphonyeditor.js` | Graphical notation editors |
 | `editorchrome.js` | Shared editor card, playback, mode switch and history UI |
@@ -142,7 +144,7 @@ Cn4:h,En4:h</polyphony>
 
 `docs/XML/question_options_schema.xsd` and the example files describe the historical schema. The live registry and `questiontype.php` switch statements are the source of truth; add new XML types in both places and update the schema/examples when practical.
 
-`musictheory_randomoptionsxml` follows the same pattern for random variants. It stores the lists and flags used to generate each new attempt, plus the random simplification options.
+`musictheory_randomoptionsxml` follows the same pattern for random variants. It stores the lists and flags used to generate each new attempt, the random simplification options, and optional custom examples inside `<examples><example>...</example></examples>`.
 
 ### Import and export
 
@@ -192,6 +194,8 @@ When adding a subtype, implement `grade_response()`, `get_correct_response()`, `
 
 Random subtypes use the subtype question class to generate material in `start_attempt()` and store it in `_var_*` attempt variables. `apply_attempt_state()` restores those variables so the same example is used throughout the attempt.
 
+Before normal generation, each random `start_attempt()` calls `apply_random_example($subtype)`. This delegates to `classes/local/random_examples.php`, which parses the stored `musictheory_randomexamples` lines, skips blank and `#` comment lines, selects one valid line, and sets the same question properties that the generator would set. The existing `_var_*` persistence then works unchanged. Invalid stored lines are ignored at runtime, and the generator is used when no valid example is available. Single-answer subtypes use `key=value` lines; rhythm, melody and chord progression lines also accept the ABC subset through `Abc::to_*()` with strict conversion, normalised to canonical tokens before applying. The same helper maps each subtype to subtype-specific help identifiers and builds context-aware valid examples for the **Insert example** form button.
+
 `classes/local/composition.php` generates rhythm, melody, chord progression and polyphony material from presets or custom options. It exposes deterministic seeding for tests:
 
 ```php
@@ -239,7 +243,7 @@ Live "play my answer" uses the AJAX service `qtype_musictheory_get_answer_audio`
 
 ## ABC and score rendering
 
-- `lib/MusicTheory/Abc.php` parses the small ABC subset used by the rhythm, melody and chord-progression importers.
+- `lib/MusicTheory/Abc.php` parses the small ABC subset used by the rhythm, melody and chord-progression importers and by custom random examples. The conversion methods accept a strict flag that rejects unsupported tokens instead of skipping them.
 - `amd/src/abc.js` supports the editor's ABC mode.
 - `amd/src/abcjs.js` is the vendored abcjs library used for full score rendering in score analysis and score matching.
 - Score task/mark data and score-match regions/clips are stored as JSON inside the options XML.

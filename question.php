@@ -237,6 +237,19 @@ abstract class qtype_musictheory_question extends question_graded_automatically 
     /** @var int Whether random questions avoid confusing enharmonic keys. */
     public $musictheory_avoidconfusingkeys;
 
+    /** @var string One example per line for random questions (empty = generate randomly). */
+    public $musictheory_randomexamples = '';
+
+    /**
+     * Applies a custom random example to this question, if one is configured.
+     *
+     * @param string $subtype The random subtype identifier.
+     * @return bool True when an example was applied.
+     */
+    protected function apply_random_example(string $subtype): bool {
+        return \qtype_musictheory\local\random_examples::apply($this, $subtype);
+    }
+
     /**
      * Builds a random attempt's question text from custom text plus the
      * automatically generated prompt.

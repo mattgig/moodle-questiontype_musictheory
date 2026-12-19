@@ -182,6 +182,34 @@ export const noteNameToMidi = (name) => {
     return pitchToMidi(match[1], accidental, parseInt(match[3], 10));
 };
 
+const MIDI_SHARP_NAMES = [
+    ['C', 'n'], ['C', '#'], ['D', 'n'], ['D', '#'], ['E', 'n'], ['F', 'n'],
+    ['F', '#'], ['G', 'n'], ['G', '#'], ['A', 'n'], ['A', '#'], ['B', 'n'],
+];
+const MIDI_FLAT_NAMES = [
+    ['C', 'n'], ['D', 'b'], ['D', 'n'], ['E', 'b'], ['E', 'n'], ['F', 'n'],
+    ['G', 'b'], ['G', 'n'], ['A', 'b'], ['A', 'n'], ['B', 'b'], ['B', 'n'],
+];
+
+/**
+ * Converts a MIDI note number to a canonical pitch object.
+ *
+ * @param {Number} midi
+ * @param {String} preferredAccidental 'b' for flats, otherwise sharps.
+ * @return {Object} {letter, accidental, register}
+ */
+export const midiToNote = (midi, preferredAccidental = '#') => {
+    const value = Math.round(Number(midi));
+    const pc = ((value % 12) + 12) % 12;
+    const register = Math.floor(value / 12) - 1;
+    const names = preferredAccidental === 'b' ? MIDI_FLAT_NAMES : MIDI_SHARP_NAMES;
+    return {
+        letter: names[pc][0],
+        accidental: names[pc][1],
+        register: register,
+    };
+};
+
 /**
  * Diatonic index for a letter and register (C0 = 0).
  *
@@ -632,6 +660,7 @@ export default {
     parseDuration,
     pitchToMidi,
     noteNameToMidi,
+    midiToNote,
     diaIndex,
     fromDiaIndex,
     parsePosition,

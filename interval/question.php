@@ -189,24 +189,28 @@ class qtype_musictheory_interval_write_random extends qtype_musictheory_interval
      */
     public function start_attempt(question_attempt_step $step, $variant) {
 
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_direction = qtype_musictheory_randomiser::get_random_field($this->musictheory_direction_random);
-        $randinterval = qtype_musictheory_randomiser::get_random_interval(
-            $this->musictheory_quality_random,
-            $this->musictheory_size_random
-        );
-        $this->musictheory_size = $randinterval['size'];
-        $this->musictheory_quality = $randinterval['quality'];
-        $givennote = qtype_musictheory_randomiser::get_random_interval_givennote(
-            $this->musictheory_clef,
-            $this->musictheory_quality,
-            $this->musictheory_size,
-            $this->musictheory_direction,
-            $this->musictheory_avoiddoubleaccidentals
-        );
-        $this->musictheory_givennoteletter = $givennote->getLetter();
-        $this->musictheory_givennoteaccidental = $givennote->getAccidental();
-        $this->musictheory_givennoteregister = $givennote->getRegister();
+        if (!$this->apply_random_example('interval-write-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_direction = qtype_musictheory_randomiser::get_random_field(
+                $this->musictheory_direction_random
+            );
+            $randinterval = qtype_musictheory_randomiser::get_random_interval(
+                $this->musictheory_quality_random,
+                $this->musictheory_size_random
+            );
+            $this->musictheory_size = $randinterval['size'];
+            $this->musictheory_quality = $randinterval['quality'];
+            $givennote = qtype_musictheory_randomiser::get_random_interval_givennote(
+                $this->musictheory_clef,
+                $this->musictheory_quality,
+                $this->musictheory_size,
+                $this->musictheory_direction,
+                $this->musictheory_avoiddoubleaccidentals
+            );
+            $this->musictheory_givennoteletter = $givennote->getLetter();
+            $this->musictheory_givennoteaccidental = $givennote->getAccidental();
+            $this->musictheory_givennoteregister = $givennote->getRegister();
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'interval-write');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_direction', $this->musictheory_direction);
@@ -418,24 +422,26 @@ class qtype_musictheory_interval_identify_random extends qtype_musictheory_inter
      */
     public function start_attempt(question_attempt_step $step, $variant) {
 
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_direction = qtype_musictheory_randomiser::get_random_field(['above', 'below']);
-        $randinterval = qtype_musictheory_randomiser::get_random_interval(
-            $this->musictheory_quality_random,
-            $this->musictheory_size_random
-        );
-        $this->musictheory_size = $randinterval['size'];
-        $this->musictheory_quality = $randinterval['quality'];
-        $givennote = qtype_musictheory_randomiser::get_random_interval_givennote(
-            $this->musictheory_clef,
-            $this->musictheory_quality,
-            $this->musictheory_size,
-            $this->musictheory_direction,
-            $this->musictheory_avoiddoubleaccidentals
-        );
-        $this->musictheory_givennoteletter = $givennote->getLetter();
-        $this->musictheory_givennoteaccidental = $givennote->getAccidental();
-        $this->musictheory_givennoteregister = $givennote->getRegister();
+        if (!$this->apply_random_example('interval-identify-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_direction = qtype_musictheory_randomiser::get_random_field(['above', 'below']);
+            $randinterval = qtype_musictheory_randomiser::get_random_interval(
+                $this->musictheory_quality_random,
+                $this->musictheory_size_random
+            );
+            $this->musictheory_size = $randinterval['size'];
+            $this->musictheory_quality = $randinterval['quality'];
+            $givennote = qtype_musictheory_randomiser::get_random_interval_givennote(
+                $this->musictheory_clef,
+                $this->musictheory_quality,
+                $this->musictheory_size,
+                $this->musictheory_direction,
+                $this->musictheory_avoiddoubleaccidentals
+            );
+            $this->musictheory_givennoteletter = $givennote->getLetter();
+            $this->musictheory_givennoteaccidental = $givennote->getAccidental();
+            $this->musictheory_givennoteregister = $givennote->getRegister();
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'interval-identify');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_direction', $this->musictheory_direction);

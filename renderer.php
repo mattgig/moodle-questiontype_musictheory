@@ -218,6 +218,29 @@ class qtype_musictheory_renderer extends qtype_renderer {
     }
 
     /**
+     * Builds the optional piano keyboard parameters shared by the composition
+     * dictation editors.
+     *
+     * @param question_definition $question
+     * @param bool $readonly
+     * @return array
+     */
+    protected function editor_keyboard_params($question, bool $readonly): array {
+        $setting = $this->keyboard_input_setting($question);
+        return [
+            'keyboardinput' => $setting,
+            'keyboardlabels' => (!$readonly && $setting > 0) ? $this->pitchpicker_labels($question) : [],
+            'strkeyboard' => get_string('keyboardpanel', 'qtype_musictheory'),
+            'strkeyboardhint' => get_string('keyboardpanel_hint', 'qtype_musictheory'),
+            'strlabels' => get_string('keyboard_labels', 'qtype_musictheory'),
+            'strsound' => get_string('keyboard_sound', 'qtype_musictheory'),
+            'stroctaveup' => get_string('keyboard_octaveup', 'qtype_musictheory'),
+            'stroctavedown' => get_string('keyboard_octavedown', 'qtype_musictheory'),
+            'strkeyboardgroup' => get_string('keyboard_group', 'qtype_musictheory'),
+        ];
+    }
+
+    /**
      * Whether the reference note should be played before the material.
      *
      * Melody and chord progression dictation draw the reference note inside

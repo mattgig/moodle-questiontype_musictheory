@@ -88,6 +88,7 @@ class qtype_musictheory_melody_write_renderer extends qtype_musictheory_renderer
             'strcanvas' => get_string('editor_canvas', 'qtype_musictheory'),
         ];
         $moduleparams = array_merge($moduleparams, $this->editor_label_params($qa));
+        $moduleparams = array_merge($moduleparams, $this->editor_keyboard_params($question, !empty($options->readonly)));
         $this->page->requires->js_call_amd('qtype_musictheory/melodyeditor', 'init', [$containerid]);
 
         $inputattributes = [

@@ -74,9 +74,10 @@ class Abc {
      * Returns the list of ABC body tokens (notes, rests, barlines).
      *
      * @param string $abc The ABC text.
-     * @return array The list of [header, token] pairs.
+     * @param bool $strict Whether invalid characters should invalidate the result.
+     * @return array|null The list of [header, token] pairs, or null in strict mode.
      */
-    private static function scan($abc) {
+    private static function scan($abc, $strict = false) {
         $defaultbeats = 1.0;
         $body = '';
         foreach (preg_split('/\r\n|\r|\n/', (string) $abc) as $line) {
@@ -94,8 +95,12 @@ class Abc {
             $body .= ' ' . $line;
         }
 
+        $bodytokens = self::tokenize($body, $strict);
+        if ($bodytokens === null) {
+            return null;
+        }
         $result = array();
-        foreach (self::tokenize($body) as $token) {
+        foreach ($bodytokens as $token) {
             $result[] = array($defaultbeats, $token);
         }
         return $result;
@@ -107,9 +112,10 @@ class Abc {
      * durations.
      *
      * @param string $body
-     * @return string[]
+     * @param bool $strict Whether invalid characters should invalidate the result.
+     * @return string[]|null
      */
-    private static function tokenize($body) {
+    private static function tokenize($body, $strict = false) {
         $tokens = array();
         $i = 0;
         $len = strlen($body);
@@ -160,6 +166,9 @@ class Abc {
             if ($i < $len && ctype_alpha($body[$i])) {
                 $i++;
             } else {
+                if ($strict) {
+                    return null;
+                }
                 $i++;
                 continue;
             }
@@ -251,7 +260,7 @@ class Abc {
             $note = $m[1];
             $num = $m[2] !== '' ? (int) $m[2] : null;
             $hasSlash = strpos($token, '/') !== false;
-            $den = $m[3] !== '' ? (int) $m[3] : 2;
+            $den = isset($m[3]) && $m[3] !== '' ? (int) $m[3] : 2;
             if ($hasSlash) {
                 $multiplier = ($num !== null ? $num : 1) / $den;
             } else if ($num !== null) {
@@ -268,20 +277,31 @@ class Abc {
      * Converts an ABC string to a rhythm token body (e.g. 'q,q,h').
      *
      * @param string $abc
+     * @param bool $strict Whether unsupported tokens should invalidate the result.
      * @return string|null Null when nothing could be parsed.
      */
-    public static function to_rhythm($abc) {
+    public static function to_rhythm($abc, $strict = false) {
         $tokens = array();
         $tuplet = null;
-        foreach (self::scan($abc) as [$defaultbeats, $part]) {
+        $scanned = self::scan($abc, $strict);
+        if ($scanned === null) {
+            return null;
+        }
+        foreach ($scanned as [$defaultbeats, $part]) {
             if ($part === '' || strpos($part, '|') !== false) {
                 continue;
             }
             if ($part[0] === '(') {
                 $tuplet = self::parse_tuplet($part);
+                if ($strict && $tuplet === null) {
+                    return null;
+                }
                 continue;
             }
             if ($part[0] === '[') {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             list($note, $multiplier, $dotted) = self::split_duration($part);
@@ -290,6 +310,9 @@ class Abc {
             }
             $isrest = ($note === 'z' || $note === 'x');
             if (!preg_match('/^[A-Ga-g]$/', $note) && !$isrest) {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             $beats = $defaultbeats * $multiplier;
@@ -298,6 +321,9 @@ class Abc {
             }
             $token = self::beats_to_token($beats);
             if ($token === null) {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             $suffix = self::tuplet_suffix($tuplet);
@@ -310,20 +336,31 @@ class Abc {
      * Converts an ABC string to a melody token body (e.g. 'C4:q,R:q').
      *
      * @param string $abc
+     * @param bool $strict Whether unsupported tokens should invalidate the result.
      * @return string|null Null when nothing could be parsed.
      */
-    public static function to_melody($abc) {
+    public static function to_melody($abc, $strict = false) {
         $tokens = array();
         $tuplet = null;
-        foreach (self::scan($abc) as [$defaultbeats, $part]) {
+        $scanned = self::scan($abc, $strict);
+        if ($scanned === null) {
+            return null;
+        }
+        foreach ($scanned as [$defaultbeats, $part]) {
             if ($part === '' || strpos($part, '|') !== false) {
                 continue;
             }
             if ($part[0] === '(') {
                 $tuplet = self::parse_tuplet($part);
+                if ($strict && $tuplet === null) {
+                    return null;
+                }
                 continue;
             }
             if ($part[0] === '[') {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             list($note, $multiplier, $dotted) = self::split_duration($part);
@@ -336,6 +373,9 @@ class Abc {
             }
             $duration = self::beats_to_token($beats);
             if ($duration === null) {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             $suffix = self::tuplet_suffix($tuplet);
@@ -345,6 +385,9 @@ class Abc {
             }
             $pitch = self::parse_pitch($note);
             if ($pitch === null) {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             $tokens[] = $pitch . ':' . $duration . $suffix;
@@ -358,22 +401,33 @@ class Abc {
      * note becomes a single-note event; 'z'/'x' become rests.
      *
      * @param string $abc
+     * @param bool $strict Whether unsupported tokens should invalidate the result.
      * @return string|null Null when nothing could be parsed.
      */
-    public static function to_progression($abc) {
+    public static function to_progression($abc, $strict = false) {
         $tokens = array();
         $tuplet = null;
-        foreach (self::scan($abc) as [$defaultbeats, $part]) {
+        $scanned = self::scan($abc, $strict);
+        if ($scanned === null) {
+            return null;
+        }
+        foreach ($scanned as [$defaultbeats, $part]) {
             if ($part === '' || strpos($part, '|') !== false) {
                 continue;
             }
             if ($part[0] === '(') {
                 $tuplet = self::parse_tuplet($part);
+                if ($strict && $tuplet === null) {
+                    return null;
+                }
                 continue;
             }
             if ($part[0] === '[') {
                 $close = strpos($part, ']');
                 if ($close === false) {
+                    if ($strict) {
+                        return null;
+                    }
                     continue;
                 }
                 $inner = substr($part, 1, $close - 1);
@@ -384,19 +438,31 @@ class Abc {
                 }
                 $duration = self::beats_to_token($beats);
                 if ($duration === null) {
+                    if ($strict) {
+                        return null;
+                    }
                     continue;
                 }
+                $innertokens = self::tokenize($inner, $strict);
+                if ($innertokens === null) {
+                    return null;
+                }
                 $names = array();
-                foreach (self::tokenize($inner) as $notetoken) {
+                foreach ($innertokens as $notetoken) {
                     if ($notetoken === '' || $notetoken[0] === '(' || $notetoken[0] === '[') {
                         continue;
                     }
                     $pitch = self::parse_pitch($notetoken);
                     if ($pitch !== null) {
                         $names[] = $pitch;
+                    } else if ($strict) {
+                        return null;
                     }
                 }
                 if (empty($names)) {
+                    if ($strict) {
+                        return null;
+                    }
                     continue;
                 }
                 $suffix = self::tuplet_suffix($tuplet);
@@ -413,6 +479,9 @@ class Abc {
             }
             $duration = self::beats_to_token($beats);
             if ($duration === null) {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             $suffix = self::tuplet_suffix($tuplet);
@@ -422,6 +491,9 @@ class Abc {
             }
             $pitch = self::parse_pitch($note);
             if ($pitch === null) {
+                if ($strict) {
+                    return null;
+                }
                 continue;
             }
             $tokens[] = $pitch . ':' . $duration . $suffix;

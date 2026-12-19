@@ -228,15 +228,17 @@ class qtype_musictheory_note_write_random extends qtype_musictheory_note_write {
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_givennoteletter = qtype_musictheory_randomiser::get_random_letter_name();
-        $this->musictheory_givennoteaccidental = qtype_musictheory_randomiser::get_random_accidental(
-            !$this->musictheory_avoiddoubleaccidentals
-        );
-        $this->musictheory_givennoteregister = qtype_musictheory_randomiser::get_random_register(
-            $this->musictheory_clef,
-            $this->musictheory_givennoteletter
-        );
+        if (!$this->apply_random_example('note-write-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_givennoteletter = qtype_musictheory_randomiser::get_random_letter_name();
+            $this->musictheory_givennoteaccidental = qtype_musictheory_randomiser::get_random_accidental(
+                !$this->musictheory_avoiddoubleaccidentals
+            );
+            $this->musictheory_givennoteregister = qtype_musictheory_randomiser::get_random_register(
+                $this->musictheory_clef,
+                $this->musictheory_givennoteletter
+            );
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'note-write');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_considerregister', $this->musictheory_considerregister);
@@ -538,19 +540,21 @@ class qtype_musictheory_note_identify_random extends qtype_musictheory_note_iden
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_givennoteletter = qtype_musictheory_randomiser::get_random_letter_name();
-        if ($this->musictheory_includealterations) {
-            $this->musictheory_givennoteaccidental = qtype_musictheory_randomiser::get_random_accidental(
-                !$this->musictheory_avoiddoubleaccidentals
+        if (!$this->apply_random_example('note-identify-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_givennoteletter = qtype_musictheory_randomiser::get_random_letter_name();
+            if ($this->musictheory_includealterations) {
+                $this->musictheory_givennoteaccidental = qtype_musictheory_randomiser::get_random_accidental(
+                    !$this->musictheory_avoiddoubleaccidentals
+                );
+            } else {
+                $this->musictheory_givennoteaccidental = 'n';
+            }
+            $this->musictheory_givennoteregister = qtype_musictheory_randomiser::get_random_register(
+                $this->musictheory_clef,
+                $this->musictheory_givennoteletter
             );
-        } else {
-            $this->musictheory_givennoteaccidental = 'n';
         }
-        $this->musictheory_givennoteregister = qtype_musictheory_randomiser::get_random_register(
-            $this->musictheory_clef,
-            $this->musictheory_givennoteletter
-        );
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'note-identify');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_considerregister', $this->musictheory_considerregister);

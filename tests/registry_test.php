@@ -72,6 +72,17 @@ final class registry_test extends advanced_testcase {
         $this->assertTrue(subtype_registry::supports_keyboard_input('note-write'));
         $this->assertTrue(subtype_registry::supports_keyboard_input('interval-write-random'));
         $this->assertTrue(subtype_registry::supports_keyboard_input('harmonicfunction-write'));
+        $editorsubtypes = [
+            'melody-write',
+            'melody-write-random',
+            'chordprogression-write',
+            'chordprogression-write-random',
+            'polyphony-write',
+            'polyphony-write-random',
+        ];
+        foreach ($editorsubtypes as $id) {
+            $this->assertTrue(subtype_registry::supports_keyboard_input($id), "Missing keyboard support for $id");
+        }
         $this->assertFalse(subtype_registry::supports_keyboard_input('note-identify'));
         $this->assertFalse(subtype_registry::supports_keyboard_input('keyboard-input'));
     }

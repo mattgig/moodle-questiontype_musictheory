@@ -59,6 +59,8 @@ Some questions can be answered with an on-screen piano.
 - Use the sharp/flat spelling control to change how black keys are named.
 - Use **Undo** and **Clear** to correct your answer.
 
+In melody, chord progression and polyphonic dictation, your teacher may enable an optional **Piano keyboard** panel in the editor. Clicking a key adds a note using the currently selected duration. In chord-progression dictation it adds the note to the open chord; in polyphonic dictation it adds the note to the active voice. Black keys use the currently selected sharp or flat accidental. The panel is hidden when the question is reviewed.
+
 The piano can also be used with the computer keyboard:
 
 | Keys | Effect |

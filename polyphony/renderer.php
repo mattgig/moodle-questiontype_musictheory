@@ -120,6 +120,7 @@ class qtype_musictheory_polyphony_write_renderer extends qtype_musictheory_rende
         ];
 
         $moduleparams = array_merge($moduleparams, $this->editor_label_params($qa));
+        $moduleparams = array_merge($moduleparams, $this->editor_keyboard_params($question, !empty($options->readonly)));
         $this->page->requires->js_call_amd('qtype_musictheory/polyphonyeditor', 'init', [$containerid]);
 
         $result .= html_writer::tag('div', '', [

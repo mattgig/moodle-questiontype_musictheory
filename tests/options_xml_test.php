@@ -291,6 +291,30 @@ final class options_xml_test extends advanced_testcase {
     }
 
     /**
+     * Custom random examples survive a serialise/parse round trip.
+     */
+    public function test_random_examples_round_trip(): void {
+        $qtype = new \qtype_musictheory();
+        $examples = "# preferred examples\nclef=treble note=C4\nclef=bass note=F#3";
+        $source = (object) [
+            'musictheory_clef_random' => ['treble', 'bass'],
+            'musictheory_includealterations' => 1,
+            'musictheory_considerregister' => 1,
+            'musictheory_avoiddoubleaccidentals' => 1,
+            'musictheory_avoidconfusingkeys' => 1,
+            'musictheory_randomexamples' => $examples,
+        ];
+        $xml = $qtype->get_randomoptions_xml($source, 'note-write-random');
+        $this->assertStringContainsString('<examples>', $xml);
+        $this->assertStringContainsString('<example>clef=treble note=C4</example>', $xml);
+
+        $target = (object) ['musictheory_randomoptionsxml' => $xml];
+        $qtype->initialise_random_options_from_xml($target);
+
+        $this->assertEquals($examples, $target->musictheory_randomexamples);
+    }
+
+    /**
      * Saving without a recoverable subtype is refused (so imports cannot orphan questions).
      */
     public function test_save_question_options_rejects_missing_subtype(): void {

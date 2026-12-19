@@ -126,6 +126,7 @@ class qtype_musictheory_chordprogression_write_renderer extends qtype_musictheor
             'strhintcommit' => get_string('editor_hint_commit', 'qtype_musictheory'),
         ];
         $moduleparams = array_merge($moduleparams, $this->editor_label_params($qa));
+        $moduleparams = array_merge($moduleparams, $this->editor_keyboard_params($question, !empty($options->readonly)));
         $this->page->requires->js_call_amd('qtype_musictheory/chordprogressioneditor', 'init', [$containerid]);
 
         $inputattributes = [

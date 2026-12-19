@@ -616,5 +616,35 @@ function xmldb_qtype_musictheory_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121211, 'qtype', 'musictheory');
     }
 
+    if ($oldversion < 2026121212) {
+        // Refresh assets after adding the optional editor piano keyboard.
+        purge_caches(['theme' => true, 'js' => true]);
+        upgrade_plugin_savepoint(true, 2026121212, 'qtype', 'musictheory');
+    }
+
+    if ($oldversion < 2026121213) {
+        // Refresh form language strings after correcting the editor keyboard help identifier.
+        purge_caches(['theme' => true, 'js' => true]);
+        upgrade_plugin_savepoint(true, 2026121213, 'qtype', 'musictheory');
+    }
+
+    if ($oldversion < 2026121214) {
+        // Refresh language strings after adding the editor keyboard help title.
+        purge_caches(['theme' => true, 'js' => true]);
+        upgrade_plugin_savepoint(true, 2026121214, 'qtype', 'musictheory');
+    }
+
+    if ($oldversion < 2026121215) {
+        // Refresh form layout after grouping keyboard settings in Answer requirements.
+        purge_caches(['theme' => true, 'js' => true]);
+        upgrade_plugin_savepoint(true, 2026121215, 'qtype', 'musictheory');
+    }
+
+    if ($oldversion < 2026121216) {
+        // Refresh language strings and form caches after adding custom random examples.
+        purge_caches(['theme' => true, 'js' => true]);
+        upgrade_plugin_savepoint(true, 2026121216, 'qtype', 'musictheory');
+    }
+
     return true;
 }

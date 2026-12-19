@@ -225,13 +225,15 @@ class qtype_musictheory_melody_write_random extends qtype_musictheory_melody_wri
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $options = \qtype_musictheory\local\composition::options_from_question($this, 'melody');
-        $this->musictheory_melody = \qtype_musictheory\local\composition::generate_melody(
-            $this->musictheory_melodytimesig,
-            (int) $this->musictheory_melodymeasures,
-            $this->musictheory_clef,
-            $options
-        );
+        if (!$this->apply_random_example('melody-write-random')) {
+            $options = \qtype_musictheory\local\composition::options_from_question($this, 'melody');
+            $this->musictheory_melody = \qtype_musictheory\local\composition::generate_melody(
+                $this->musictheory_melodytimesig,
+                (int) $this->musictheory_melodymeasures,
+                $this->musictheory_clef,
+                $options
+            );
+        }
         $step->set_qt_var('_var_melody', $this->musictheory_melody);
         $this->set_random_attempt_questiontext($step);
         parent::start_attempt($step, $variant);

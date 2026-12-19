@@ -209,19 +209,23 @@ class qtype_musictheory_scale_write_random extends qtype_musictheory_scale_write
      */
     public function start_attempt(question_attempt_step $step, $variant) {
 
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_scaletype = qtype_musictheory_randomiser::get_random_field($this->musictheory_scaletype_random);
-        $mode = ($this->musictheory_scaletype == 'major') ? 'M' : 'm';
-        $givennote = qtype_musictheory_randomiser::get_random_scale_tonic(
-            $mode,
-            $this->musictheory_clef,
-            $this->musictheory_avoidconfusingkeys,
-            $this->musictheory_scaletype,
-            $this->musictheory_avoiddoubleaccidentals
-        );
-        $this->musictheory_givennoteletter = $givennote->getLetter();
-        $this->musictheory_givennoteaccidental = $givennote->getAccidental();
-        $this->musictheory_givennoteregister = $givennote->getRegister();
+        if (!$this->apply_random_example('scale-write-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_scaletype = qtype_musictheory_randomiser::get_random_field(
+                $this->musictheory_scaletype_random
+            );
+            $mode = ($this->musictheory_scaletype == 'major') ? 'M' : 'm';
+            $givennote = qtype_musictheory_randomiser::get_random_scale_tonic(
+                $mode,
+                $this->musictheory_clef,
+                $this->musictheory_avoidconfusingkeys,
+                $this->musictheory_scaletype,
+                $this->musictheory_avoiddoubleaccidentals
+            );
+            $this->musictheory_givennoteletter = $givennote->getLetter();
+            $this->musictheory_givennoteaccidental = $givennote->getAccidental();
+            $this->musictheory_givennoteregister = $givennote->getRegister();
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'scale-write');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_scaletype', $this->musictheory_scaletype);
@@ -492,19 +496,23 @@ class qtype_musictheory_scale_identify_random extends qtype_musictheory_scale_id
      */
     public function start_attempt(question_attempt_step $step, $variant) {
 
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_scaletype = qtype_musictheory_randomiser::get_random_field($this->musictheory_scaletype_random);
-        $mode = ($this->musictheory_scaletype == 'major') ? 'M' : 'm';
-        $givennote = qtype_musictheory_randomiser::get_random_scale_tonic(
-            $mode,
-            $this->musictheory_clef,
-            $this->musictheory_avoidconfusingkeys,
-            $this->musictheory_scaletype,
-            $this->musictheory_avoiddoubleaccidentals
-        );
-        $this->musictheory_givennoteletter = $givennote->getLetter();
-        $this->musictheory_givennoteaccidental = $givennote->getAccidental();
-        $this->musictheory_givennoteregister = $givennote->getRegister();
+        if (!$this->apply_random_example('scale-identify-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_scaletype = qtype_musictheory_randomiser::get_random_field(
+                $this->musictheory_scaletype_random
+            );
+            $mode = ($this->musictheory_scaletype == 'major') ? 'M' : 'm';
+            $givennote = qtype_musictheory_randomiser::get_random_scale_tonic(
+                $mode,
+                $this->musictheory_clef,
+                $this->musictheory_avoidconfusingkeys,
+                $this->musictheory_scaletype,
+                $this->musictheory_avoiddoubleaccidentals
+            );
+            $this->musictheory_givennoteletter = $givennote->getLetter();
+            $this->musictheory_givennoteaccidental = $givennote->getAccidental();
+            $this->musictheory_givennoteregister = $givennote->getRegister();
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'scale-identify');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_scaletype', $this->musictheory_scaletype);

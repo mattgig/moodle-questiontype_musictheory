@@ -234,12 +234,14 @@ class qtype_musictheory_rhythm_write_random extends qtype_musictheory_rhythm_wri
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $options = \qtype_musictheory\local\composition::options_from_question($this, 'rhythm');
-        $this->musictheory_rhythm = \qtype_musictheory\local\composition::generate_rhythm(
-            $this->musictheory_rhythmtimesig,
-            (int) $this->musictheory_rhythmmeasures,
-            $options
-        );
+        if (!$this->apply_random_example('rhythm-write-random')) {
+            $options = \qtype_musictheory\local\composition::options_from_question($this, 'rhythm');
+            $this->musictheory_rhythm = \qtype_musictheory\local\composition::generate_rhythm(
+                $this->musictheory_rhythmtimesig,
+                (int) $this->musictheory_rhythmmeasures,
+                $options
+            );
+        }
         $step->set_qt_var('_var_rhythm', $this->musictheory_rhythm);
         $this->set_random_attempt_questiontext($step);
         parent::start_attempt($step, $variant);

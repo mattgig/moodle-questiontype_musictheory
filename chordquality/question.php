@@ -201,14 +201,18 @@ class qtype_musictheory_chordquality_write_random extends qtype_musictheory_chor
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_chordquality = qtype_musictheory_randomiser::get_random_field($this->musictheory_chordquality_random);
-        $chordroot = qtype_musictheory_randomiser::get_random_chord_root(
-            $this->musictheory_chordquality,
-            $this->musictheory_avoiddoubleaccidentals
-        );
-        $this->musictheory_givennoteletter = $chordroot->getLetter();
-        $this->musictheory_givennoteaccidental = $chordroot->getAccidental();
+        if (!$this->apply_random_example('chordquality-write-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_chordquality = qtype_musictheory_randomiser::get_random_field(
+                $this->musictheory_chordquality_random
+            );
+            $chordroot = qtype_musictheory_randomiser::get_random_chord_root(
+                $this->musictheory_chordquality,
+                $this->musictheory_avoiddoubleaccidentals
+            );
+            $this->musictheory_givennoteletter = $chordroot->getLetter();
+            $this->musictheory_givennoteaccidental = $chordroot->getAccidental();
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'chordquality-write');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_chordquality', $this->musictheory_chordquality);
@@ -448,14 +452,18 @@ class qtype_musictheory_chordquality_identify_random extends qtype_musictheory_c
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_chordquality = qtype_musictheory_randomiser::get_random_field($this->musictheory_chordquality_random);
-        $chordroot = qtype_musictheory_randomiser::get_random_chord_root(
-            $this->musictheory_chordquality,
-            $this->musictheory_avoiddoubleaccidentals
-        );
-        $this->musictheory_givennoteletter = $chordroot->getLetter();
-        $this->musictheory_givennoteaccidental = $chordroot->getAccidental();
+        if (!$this->apply_random_example('chordquality-identify-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_chordquality = qtype_musictheory_randomiser::get_random_field(
+                $this->musictheory_chordquality_random
+            );
+            $chordroot = qtype_musictheory_randomiser::get_random_chord_root(
+                $this->musictheory_chordquality,
+                $this->musictheory_avoiddoubleaccidentals
+            );
+            $this->musictheory_givennoteletter = $chordroot->getLetter();
+            $this->musictheory_givennoteaccidental = $chordroot->getAccidental();
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'chordquality-identify');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_chordquality', $this->musictheory_chordquality);

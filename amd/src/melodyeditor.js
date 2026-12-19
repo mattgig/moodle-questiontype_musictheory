@@ -32,6 +32,7 @@
 
 import abc from './abc';
 import notation from './notation';
+import {createKeyboardPanel} from './keyboardpanel';
 import {createChrome} from './editorchrome';
 import {createHistory, snapshot} from './editorhistory';
 import {createSelectionControls} from './editorselection';
@@ -47,6 +48,7 @@ const {
     beamGroups,
     tupletGroups,
     pitchToMidi,
+    midiToNote,
     diaIndex,
     fromDiaIndex,
     parsePosition,
@@ -938,6 +940,35 @@ const initEditor = (params) => {
         }
     });
 
+    const addKeyboardNote = (midi) => {
+        if (readonly) {
+            return;
+        }
+        const pitch = midiToNote(midi, currentAccidental === 'b' ? 'b' : '#');
+        if (pitch.register < 0 || pitch.register > 8) {
+            return;
+        }
+        if (currentRest) {
+            currentRest = false;
+            modeSelect.value = 'note';
+            updateToolbar();
+        }
+        if (selection !== null) {
+            selection = null;
+            syncSelection(false);
+        }
+        recordHistory();
+        events.push({
+            rest: false,
+            letter: pitch.letter,
+            accidental: pitch.accidental,
+            register: pitch.register,
+            duration: currentDuration,
+        });
+        lastPitch = {letter: pitch.letter, accidental: pitch.accidental, register: pitch.register};
+        render();
+    };
+
     // Graphical toolbars (grouped so the chrome can show/hide them).
     const graphicalControls = document.createElement('div');
     graphicalControls.appendChild(inputBar);
@@ -1111,6 +1142,23 @@ const initEditor = (params) => {
 
     container.appendChild(chrome.root);
     chrome.composition.appendChild(graphicalControls);
+    if (!readonly && parseInt(params.keyboardinput, 10) > 0) {
+        chrome.composition.appendChild(createKeyboardPanel({
+            id: params.containerid + '_keyboard',
+            keyboardinput: parseInt(params.keyboardinput, 10),
+            labels: params.keyboardlabels || {},
+            instrument: params.instrument,
+            instrumentselectid: params.instrumentselectid || '',
+            strkeyboard: params.strkeyboard || 'Piano keyboard',
+            strhint: params.strkeyboardhint || 'Click a key to add a note using the selected duration.',
+            strlabels: params.strlabels || 'Labels',
+            strsound: params.strsound || 'Sound',
+            stroctaveup: params.stroctaveup || 'Higher octave',
+            stroctavedown: params.stroctavedown || 'Lower octave',
+            strkeyboardgroup: params.strkeyboardgroup || 'Piano keyboard',
+            onNote: addKeyboardNote,
+        }));
+    }
     chrome.editing.appendChild(actionBar);
     chrome.scoreBody.appendChild(canvasWrap);
     chrome.scoreMeta.appendChild(total);

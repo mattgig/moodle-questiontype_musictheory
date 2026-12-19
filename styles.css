@@ -1798,6 +1798,35 @@
     margin-top: .25rem;
 }
 
+.musictheory-keyboardpanel-section {
+    margin: .55rem 0 .25rem;
+}
+
+.musictheory-keyboardpanel-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .35rem;
+}
+
+.musictheory-keyboardpanel-hint {
+    color: var(--bs-secondary-color, #6c757d);
+    font-size: .85rem;
+    margin-bottom: .35rem;
+}
+
+.musictheory-keyboardpanel[hidden] {
+    display: none;
+}
+
+.musictheory-keyboardpanel-status {
+    min-height: 0;
+}
+
+.musictheory-keyboardpanel-status:empty {
+    display: none;
+}
+
 @media (max-width: 767.98px) {
     .musictheory-pitchpicker-octave {
         height: 7.5rem;

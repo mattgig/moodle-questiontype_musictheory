@@ -164,12 +164,14 @@ class qtype_musictheory_keysignature_write_random extends qtype_musictheory_keys
      */
     public function start_attempt(question_attempt_step $step, $variant) {
 
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_keymode = qtype_musictheory_randomiser::get_random_key(
-            $this->musictheory_mode_random,
-            false,
-            $this->musictheory_avoidconfusingkeys
-        );
+        if (!$this->apply_random_example('keysignature-write-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_keymode = qtype_musictheory_randomiser::get_random_key(
+                $this->musictheory_mode_random,
+                false,
+                $this->musictheory_avoidconfusingkeys
+            );
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'keysignature-write');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_keymode', $this->musictheory_keymode);
@@ -326,12 +328,14 @@ class qtype_musictheory_keysignature_identify_random extends qtype_musictheory_k
      */
     public function start_attempt(question_attempt_step $step, $variant) {
 
-        $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
-        $this->musictheory_keymode = qtype_musictheory_randomiser::get_random_key(
-            $this->musictheory_mode_random,
-            true,
-            $this->musictheory_avoidconfusingkeys
-        );
+        if (!$this->apply_random_example('keysignature-identify-random')) {
+            $this->musictheory_clef = qtype_musictheory_randomiser::get_random_field($this->musictheory_clef_random);
+            $this->musictheory_keymode = qtype_musictheory_randomiser::get_random_key(
+                $this->musictheory_mode_random,
+                true,
+                $this->musictheory_avoidconfusingkeys
+            );
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'keysignature-identify');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_keymode', $this->musictheory_keymode);

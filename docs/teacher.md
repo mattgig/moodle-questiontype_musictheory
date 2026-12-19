@@ -31,7 +31,7 @@ The subtype cannot be changed after the question has been saved. This protects e
 | Polyphony | Polyphonic dictation (fixed/random) |
 | Score work | Score analysis, score matching |
 
-Random subtypes generate a new example for each attempt from the options you configure. The example stays the same for the whole attempt.
+Random subtypes generate a new example for each attempt from the options you configure, or from the optional **Custom examples** lines. The selected example stays the same for the whole attempt.
 
 ## Common form sections
 
@@ -43,6 +43,7 @@ The form groups options into these sections:
 - **Student display** – reference note, first-note display and note naming.
 - **Answer requirements/options** – what the student must enter.
 - **Generate material** – presets and generation settings for the composition dictations.
+- **Custom examples** – optional fixed example lines for random subtypes. When empty, normal random generation is used.
 - **Example generated question** – a non-saved preview of the material and expected answer.
 - **Advanced options** – playback, tempo, instrument and metronome settings.
 
@@ -109,6 +110,14 @@ For note, interval, scale, chord-quality and harmonic-function writing questions
 
 When the keyboard is optional, students can change the input mode from the toggle above the answer area. The staff and piano stay synchronized.
 
+For **melody**, **chord progression** and **polyphonic** dictation, the same setting adds an auxiliary **Piano keyboard** panel inside the graphical editor:
+
+- **Off** – no piano panel.
+- **Student choice** – students can show or hide the panel.
+- **Piano keyboard panel open by default** – the panel starts expanded while the graphical editor remains available for reference.
+
+Clicking a key adds a note using the editor's selected duration and accidental. In chord-progression dictation the note is added to the open chord and **New chord** commits it; in polyphonic dictation the note is added to the active voice. The panel is hidden in review.
+
 ## Key signatures, intervals, scales, chords and harmonic functions
 
 - **Key signatures:** choose the key or key range. Writing questions ask the student to enter the signature; identification questions ask for the major or minor key.
@@ -156,6 +165,45 @@ For rhythm, melody, chord progression and polyphony questions, the **Generate ma
 - chord inversions and seventh chords (chord progression).
 
 For fixed questions, **Generate** replaces the material in the answer field. The generation settings themselves are not saved; only the generated material is saved. For random questions, the settings are saved and used for each new attempt.
+
+### Custom examples for random questions
+
+Every random subtype has a **Custom examples** section. Enter one complete example per line:
+
+- blank lines and lines starting with `#` are ignored;
+- if at least one valid example line is entered, it replaces normal random generation and the random selection lists are not used to choose the example; keep at least one option selected in each random list so the question remains valid if you clear the examples;
+- Moodle chooses one valid line at random when an attempt starts and stores it in the attempt, so the same example is used for the whole attempt;
+- fixed settings such as include alterations, staff fit, allowed note lengths, time signature, measures and answer option lists still apply;
+- invalid lines are rejected when saving with a message naming the line number;
+- if a stored example later becomes invalid, Moodle falls back to normal random generation for that attempt.
+
+The help icon beside **Custom examples (one per line)** shows only the fields, constraints and examples for the current question subtype. **Insert example** adds a valid example line for the current subtype and current form settings; if the field already contains examples the new line is appended, and repeated clicks add other valid examples when available. Single-answer subtypes use space-separated `key=value` pairs:
+
+```text
+Note:                clef=treble note=F#3
+Keyboard input:      note=C#4
+Key signature:       clef=treble key=GnM
+Interval:            clef=treble direction=above quality=P size=5 note=C4
+Scale:               clef=treble tonic=C4 scaletype=major
+Chord quality:       clef=treble root=Eb quality=minor
+Harmonic function:   clef=treble key=CnM hf=V7/ii
+```
+
+Harmonic functions also accept the separate fields `hfprimary=`, `hfinvext=` and `hfsecondary=`.
+
+Rhythm, melody and chord progression lines accept either canonical tokens or the supported ABC notation subset used by the fixed-question ABC import:
+
+```text
+Rhythm:              q,q,q,q
+Rhythm (ABC):        L:1/4 C D E z
+Melody:              C4:q,D4:q,E4:q,F4:q
+Melody (ABC):        L:1/4 C D E z
+Chord progression:   C4+E4+G4:q,F4+A4+C5:q,G4+B4+D5:q,C4+E4+G4:q
+Progression (ABC):   [CEG] [DFA] [EGB] [CEG]
+Polyphony:           C4:q,D4:q,E4:q,F4:q|C4:h,E4:h
+```
+
+Polyphonic examples separate voices with `|` so each example remains one line, and use the canonical melody token format for each voice. Examples must fill the configured time signature and measures; rhythm and melody examples must use allowed note lengths. For one-line ABC examples, put at most one leading `L:` header and write accidentals explicitly.
 
 ### Polyphonic dictation
 
@@ -207,7 +255,8 @@ Common validation messages:
 - the time signature is invalid;
 - the polyphony has too many voices or invalid syntax;
 - a chord-progression or score mark cannot be located in the edited material;
-- the keyboard answer mode or note list is invalid.
+- the keyboard answer mode or note list is invalid;
+- a custom random example has invalid fields, values, duration, measure length or ABC syntax.
 
 Fix the highlighted field and save again.
 

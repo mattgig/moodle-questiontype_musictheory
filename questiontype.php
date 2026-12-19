@@ -279,6 +279,7 @@ class qtype_musictheory extends question_type {
         $question->musictheory_compositionsevenths = '';
         $question->musictheory_avoiddoubleaccidentals = 1;
         $question->musictheory_avoidconfusingkeys = 1;
+        $question->musictheory_randomexamples = '';
         $question->shownumcorrect = 0;
         $question->musictheory_rhythm = 'q,q,q,q';
         $question->musictheory_rhythmtimesig = '4/4';
@@ -664,6 +665,18 @@ class qtype_musictheory extends question_type {
                 $question->musictheory_polyphonymeasures = (int) $options->measures;
                 $this->initialise_composition_fields($question, $options);
                 break;
+        }
+
+        $question->musictheory_randomexamples = '';
+        if (isset($options->examples)) {
+            $examples = [];
+            foreach ($options->examples->children() as $example) {
+                $exampletext = trim((string) $example);
+                if ($exampletext !== '') {
+                    $examples[] = $exampletext;
+                }
+            }
+            $question->musictheory_randomexamples = implode("\n", $examples);
         }
 
         $this->initialise_random_simplification_options($question, $options);
@@ -1272,9 +1285,26 @@ class qtype_musictheory extends question_type {
         }
 
         $outxml .= $this->get_random_simplification_options_xml($question);
+        $outxml .= $this->get_random_examples_xml($question);
         $outxml .= '</' . $musicqtype . '>';
         $outxml .= '</options>';
 
+        return $outxml;
+    }
+
+    /**
+     * Builds the random custom examples XML element.
+     *
+     * @param question_definition $question
+     * @return string
+     */
+    private function get_random_examples_xml($question) {
+        $raw = isset($question->musictheory_randomexamples) ? $question->musictheory_randomexamples : '';
+        $outxml = '<examples>';
+        foreach (\qtype_musictheory\local\random_examples::stored_lines($raw) as $line) {
+            $outxml .= '<example>' . $this->xml_escape($line) . '</example>';
+        }
+        $outxml .= '</examples>';
         return $outxml;
     }
 

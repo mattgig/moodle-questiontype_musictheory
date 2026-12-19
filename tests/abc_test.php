@@ -95,4 +95,16 @@ final class abc_test extends advanced_testcase {
         $this->assertEquals('Cn4:q,Dn4:q,R:q', Abc::to_progression('L:1/4 C D z'));
         $this->assertNull(Abc::to_progression(''));
     }
+
+    /**
+     * Strict conversion rejects tokens that the non-strict parser would skip.
+     */
+    public function test_strict_conversion_rejects_unsupported_tokens(): void {
+        $this->assertEquals('q,q,q,q', Abc::to_rhythm('L:1/4 C D E F', true));
+        $this->assertNull(Abc::to_rhythm('L:1/4 C D X F', true));
+        $this->assertNull(Abc::to_melody('C D E/3 F', true));
+        $this->assertNull(Abc::to_melody('C? D E F', true));
+        $this->assertNull(Abc::to_progression('[CEG] D/3 z F', true));
+        $this->assertNull(Abc::to_progression('[CEG]? D E F', true));
+    }
 }

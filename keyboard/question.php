@@ -331,11 +331,13 @@ class qtype_musictheory_keyboard_input_random extends qtype_musictheory_keyboard
      * @param mixed $variant
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
-        $this->musictheory_givennoteletter = qtype_musictheory_randomiser::get_random_field($letters);
-        $this->musictheory_givennoteaccidental = $this->musictheory_includealterations ?
-                qtype_musictheory_randomiser::get_random_accidental(false) : 'n';
-        $this->musictheory_givennoteregister = (string) random_int(3, 5);
+        if (!$this->apply_random_example('keyboard-input-random')) {
+            $letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+            $this->musictheory_givennoteletter = qtype_musictheory_randomiser::get_random_field($letters);
+            $this->musictheory_givennoteaccidental = $this->musictheory_includealterations ?
+                    qtype_musictheory_randomiser::get_random_accidental(false) : 'n';
+            $this->musictheory_givennoteregister = (string) random_int(3, 5);
+        }
         $step->set_qt_var('_var_givennoteletter', $this->musictheory_givennoteletter);
         $step->set_qt_var('_var_givennoteaccidental', $this->musictheory_givennoteaccidental);
         $step->set_qt_var('_var_givennoteregister', $this->musictheory_givennoteregister);

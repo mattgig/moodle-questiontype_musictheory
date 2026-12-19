@@ -225,13 +225,15 @@ class qtype_musictheory_chordprogression_write_random extends qtype_musictheory_
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $options = \qtype_musictheory\local\composition::options_from_question($this, 'chordprogression');
-        $this->musictheory_chordprogression = \qtype_musictheory\local\composition::generate_chord_progression(
-            $this->musictheory_chordprogressiontimesig,
-            (int) $this->musictheory_chordprogressionmeasures,
-            $this->musictheory_clef,
-            $options
-        );
+        if (!$this->apply_random_example('chordprogression-write-random')) {
+            $options = \qtype_musictheory\local\composition::options_from_question($this, 'chordprogression');
+            $this->musictheory_chordprogression = \qtype_musictheory\local\composition::generate_chord_progression(
+                $this->musictheory_chordprogressiontimesig,
+                (int) $this->musictheory_chordprogressionmeasures,
+                $this->musictheory_clef,
+                $options
+            );
+        }
         $step->set_qt_var('_var_chordprogression', $this->musictheory_chordprogression);
         $this->set_random_attempt_questiontext($step);
         parent::start_attempt($step, $variant);

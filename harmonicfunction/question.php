@@ -222,7 +222,9 @@ class qtype_musictheory_harmonicfunction_write_random extends qtype_musictheory_
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $this->generate_material();
+        if (!$this->apply_random_example('harmonicfunction-write-random')) {
+            $this->generate_material();
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'harmonicfunction-write');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_keymode', $this->musictheory_keymode);
@@ -561,7 +563,11 @@ class qtype_musictheory_harmonicfunction_identify_random extends qtype_musictheo
      * @param mixed $variant The parameter value.
      */
     public function start_attempt(question_attempt_step $step, $variant) {
-        $this->generate_material();
+        if (!$this->apply_random_example('harmonicfunction-identify-random')) {
+            $this->generate_material();
+        } else {
+            $this->musictheory_hfidentifyresponsetypes = $this->musictheory_harmonicfunctiontype_random;
+        }
         $this->musictheory_optionsxml = $this->qtype->get_options_xml($this, 'harmonicfunction-identify');
         $step->set_qt_var('_var_clef', $this->musictheory_clef);
         $step->set_qt_var('_var_keymode', $this->musictheory_keymode);
