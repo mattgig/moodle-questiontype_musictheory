@@ -295,24 +295,12 @@ class qtype_musictheory_keyboard_input extends qtype_musictheory_question implem
         }
 
         $qtext = get_string('questiontext_keyboard_input', 'qtype_musictheory');
-        switch ($this->musictheory_givennoteaccidental) {
-            case 'n':
-                $acc = '';
-                break;
-            case 'b':
-            case 'x':
-            case 'bb':
-                $acc = get_string('acc_' . $this->musictheory_givennoteaccidental, 'qtype_musictheory');
-                break;
-            case '#':
-                $acc = get_string('acc_sharp', 'qtype_musictheory');
-                break;
-        }
-        $note = get_string('note' . strtolower($this->musictheory_givennoteletter), 'qtype_musictheory');
-        $note .= $acc;
-        if ($this->musictheory_considerregister) {
-            $note .= $this->musictheory_givennoteregister;
-        }
+        $note = $this->format_note_name(
+            $this->musictheory_givennoteletter,
+            $this->musictheory_givennoteaccidental,
+            $this->musictheory_givennoteregister,
+            (bool) $this->musictheory_considerregister
+        );
         return $qtext . ': <b>' . $note . '</b>';
     }
 }
