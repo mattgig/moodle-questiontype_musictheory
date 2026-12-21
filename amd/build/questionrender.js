@@ -47,6 +47,13 @@ var Y = (function() {
         if (attr === 'value') { return this._node.value; }
         return this._node.getAttribute(attr);
     };
+    Node.prototype.getAttribute = function(attr) {
+        return this._node.getAttribute(attr);
+    };
+    Node.prototype.setAttribute = function(attr, value) {
+        this._node.setAttribute(attr, value);
+        return this;
+    };
     Node.prototype.all = function(sel) { return new NodeList(this._node.querySelectorAll(sel)); };
 
     /**

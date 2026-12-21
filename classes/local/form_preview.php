@@ -282,6 +282,61 @@ class form_preview {
             $keysign = new \KeySignature($tonic, $ismajor, $question->musictheory_clef);
             return (string) $keysign;
         }
+        if ($base === 'scale-identify') {
+            $tonic = new \Note(
+                $question->musictheory_givennoteletter,
+                !empty($question->musictheory_givennoteaccidental) ?
+                        $question->musictheory_givennoteaccidental : 'n',
+                $question->musictheory_givennoteregister
+            );
+            switch ($question->musictheory_scaletype) {
+                case 'natural':
+                    $scale = new \NaturalMinorScale($tonic);
+                    break;
+                case 'harmonic':
+                    $scale = new \HarmonicMinorScale($tonic);
+                    break;
+                case 'melodic':
+                    $scale = new \MelodicMinorScale($tonic);
+                    break;
+                default:
+                    $scale = new \MajorScale($tonic);
+            }
+            return (string) $scale;
+        }
+        if ($base === 'chordquality-identify') {
+            switch ($question->musictheory_chordquality) {
+                case 'minor':
+                    $quality = 'm';
+                    break;
+                case 'diminished':
+                    $quality = 'D';
+                    break;
+                case 'augmented':
+                    $quality = 'A';
+                    break;
+                default:
+                    $quality = 'M';
+            }
+            $reg = 4;
+            switch ($question->musictheory_clef) {
+                case 'alto':
+                case 'tenor':
+                    $reg = 3;
+                    break;
+                case 'bass':
+                    $reg = 2;
+                    break;
+            }
+            $root = new \Note(
+                $question->musictheory_givennoteletter,
+                !empty($question->musictheory_givennoteaccidental) ?
+                        $question->musictheory_givennoteaccidental : 'n',
+                $reg
+            );
+            $chord = new \Chord($root, $quality, 0);
+            return (string) $chord;
+        }
         return (string) ($correctresponse['answer'] ?? '');
     }
 
