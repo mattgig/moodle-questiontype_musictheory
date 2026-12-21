@@ -74,6 +74,11 @@ const savePreferences = (preferences) => {
  */
 const noteLabel = (midi, config, accidental = '') => {
     const labels = config.labels || {};
+    const flatlabels = config.flatlabels || {};
+    // A token carrying a flat accidental keeps its flat-side spelling.
+    if (accidental === 'b' && flatlabels[String(midi)]) {
+        return flatlabels[String(midi)];
+    }
     if (labels[String(midi)]) {
         return labels[String(midi)];
     }
@@ -760,7 +765,11 @@ const createPicker = (container, config) => {
         button.type = 'button';
         button.className = 'musictheory-pitchpicker-key ' + (black ? 'is-black' : 'is-white');
         button.dataset.midi = String(midi);
-        button.setAttribute('aria-label', noteLabel(midi, config));
+        // Selected keys keep the spelling of the token they were chosen from,
+        // so a flat token such as Ab3 is announced as As3 instead of Gis3.
+        const selecteditem = state.selected.find((item) => item.midi === midi);
+        const spellinghint = selecteditem && selecteditem.accidental === 'b' ? 'b' : '';
+        button.setAttribute('aria-label', noteLabel(midi, config, spellinghint));
         button.setAttribute('aria-pressed', isSelected(midi) ? 'true' : 'false');
         if (isSelected(midi)) {
             button.classList.add('is-selected');

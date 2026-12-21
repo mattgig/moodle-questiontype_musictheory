@@ -684,13 +684,49 @@ class qtype_musictheory_renderer extends qtype_renderer {
             ['C', 'n'], ['C', '#'], ['D', 'n'], ['D', '#'], ['E', 'n'], ['F', 'n'],
             ['F', '#'], ['G', 'n'], ['G', '#'], ['A', 'n'], ['A', '#'], ['B', 'n'],
         ];
+        return $this->pitchpicker_name_map($question, $sharp);
+    }
+
+    /**
+     * Returns display labels for every MIDI note using the flat-side spelling.
+     *
+     * The default label map ({@see pitchpicker_labels()}) names black keys from
+     * the sharp side. Notes selected from an answer token keep the spelling of
+     * that token, so a flat token such as Ab3 or Cb4 must not be announced as
+     * Gis3 or H3. Pitch classes without a flat-side spelling (white keys other
+     * than the Cb/Fb positions) fall back to their natural name.
+     *
+     * @param question_definition $question The question being rendered.
+     * @return string[] MIDI note as string, localized note name as value.
+     */
+    protected function pitchpicker_flatlabels($question): array {
+        $flat = [
+            ['C', 'n'], ['D', 'b'], ['D', 'n'], ['E', 'b'], ['F', 'b'], ['F', 'n'],
+            ['G', 'b'], ['G', 'n'], ['A', 'b'], ['A', 'n'], ['B', 'b'], ['C', 'b'],
+        ];
+        return $this->pitchpicker_name_map($question, $flat);
+    }
+
+    /**
+     * Builds a MIDI-to-note-name map from a letter/accidental table.
+     *
+     * @param question_definition $question The question being rendered.
+     * @param array[] $table One [letter, accidental] pair per pitch class.
+     * @return string[] MIDI note as string, localized note name as value.
+     */
+    private function pitchpicker_name_map($question, array $table): array {
         $labels = [];
         for ($midi = 21; $midi <= 108; $midi++) {
             $pc = $midi % 12;
             $register = intdiv($midi, 12) - 1;
+            if ($table[$pc] === ['C', 'b']) {
+                // Cb sits one semitone below Cn, so its register is one higher
+                // than the midi-to-register formula suggests (Cb4 is midi 59).
+                $register++;
+            }
             $labels[(string) $midi] = $question->format_note_name(
-                $sharp[$pc][0],
-                $sharp[$pc][1],
+                $table[$pc][0],
+                $table[$pc][1],
                 $register,
                 true
             );
@@ -718,6 +754,7 @@ class qtype_musictheory_renderer extends qtype_renderer {
             'readonly' => false,
             'instrument' => $this->effective_instrument($question),
             'labels' => $this->pitchpicker_labels($question),
+            'flatlabels' => $this->pitchpicker_flatlabels($question),
             'allowaccidentals' => true,
             'showtoggle' => false,
             'defaultmode' => 'staff',
